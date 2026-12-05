@@ -1,982 +1,691 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Avula Sureshkumar — Resume</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0f172a" />
+<title>Sureshkumar Avula | Resume Print</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+  :root {
+    --accent: #1d4ed8;
+    --soft: #eff6ff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --paper: #ffffff;
+    --line: #94a3b8;
+    --font: "Segoe UI", Arial, sans-serif;
+    --radius: 10px;
+    --page-pad: 9mm 11mm;
+    --page-scale: 1;
+    --text-3d: none;
+  }
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  * {
+    box-sizing: border-box;
+  }
 
-  <!-- Native Vector jsPDF (No html2canvas text overlap bugs) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  body {
+    margin: 0;
+    font-family: var(--font);
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+  }
 
-  <style>
-    :root {
-      --primary: #0f3d6e;
-      --primary-light: #1e6091;
-      --accent: #b45309;
-      --accent-soft: #fef3c7;
-      --bg-canvas: #eef2f7;
-      --paper-bg: #ffffff;
-      --surface-soft: #f8fafc;
-      --text-main: #111827;
-      --border-color: #cbd5e1;
-      --badge-bg: #e0f2fe;
-      --badge-text: #0369a1;
-      --font-body: 'Poppins', Arial, sans-serif;
-      --font-heading: 'Montserrat', Arial, sans-serif;
+  .print-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #334155;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-print {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-color {
+    background: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+  }
+
+  .btn-bw {
+    background: #f8fafc;
+    color: #0f172a;
+    border: 1px solid #94a3b8;
+  }
+
+  .btn-sync {
+    background: #0f766e;
+    color: #ffffff;
+  }
+
+  .status-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #1e293b;
+    color: #7dd3fc;
+    border: 1px solid #334155;
+  }
+
+  .a4-stage {
+    padding: 18px 10px 48px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .a4-card {
+    width: 210mm;
+    max-width: 100%;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius);
+    border: 2px solid var(--accent);
+    padding: var(--page-pad);
+    font-size: calc(9.8pt * var(--page-scale));
+    line-height: 1.38;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  .sheet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    border: 1.5px solid var(--accent);
+    border-radius: 8px;
+    background: var(--soft);
+  }
+
+  .header-copy {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .res-name {
+    margin: 0 0 3px;
+    font-size: calc(22pt * var(--page-scale));
+    font-weight: 800;
+    color: var(--accent);
+    text-shadow: var(--text-3d);
+    line-height: 1.1;
+  }
+
+  .res-role {
+    font-size: calc(10.4pt * var(--page-scale));
+    font-weight: 700;
+    margin-bottom: 3px;
+    color: var(--ink);
+    text-shadow: var(--text-3d);
+  }
+
+  .res-contact {
+    font-size: calc(9pt * var(--page-scale));
+    color: var(--muted);
+    line-height: 1.38;
+    white-space: pre-line;
+  }
+
+  /* Mandatory Photo Container */
+  .photo-box {
+    width: 104px;
+    height: 120px;
+    flex: 0 0 104px;
+    border-radius: 8px;
+    border: 2.5px solid var(--accent);
+    background: #ffffff;
+    overflow: hidden;
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  .photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  .sec-block {
+    margin-top: 8px;
+    padding: 7px 9px;
+    border-radius: 7px;
+    border: 1.5px solid var(--line);
+    background: #ffffff;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .sec-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1.5px solid var(--accent);
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+  }
+
+  .sec-symbol {
+    font-size: 12.5px;
+  }
+
+  .sec-heading {
+    margin: 0;
+    font-size: calc(10.8pt * var(--page-scale));
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    text-shadow: var(--text-3d);
+  }
+
+  .sec-body {
+    padding: 2px 4px;
+  }
+
+  .line-row {
+    display: block;
+    margin-bottom: 2.5px;
+    font-size: calc(9.5pt * var(--page-scale));
+    line-height: 1.36;
+  }
+
+  .line-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .signature-zone {
+    margin-top: 9px;
+    padding: 7px 10px;
+    border: 1.5px solid var(--line);
+    border-radius: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .sig-box {
+    text-align: right;
+  }
+
+  .sig-script {
+    font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive;
+    font-size: 19pt;
+    color: var(--accent);
+    text-shadow: var(--text-3d);
+    line-height: 1.05;
+  }
+
+  .sig-line {
+    border-top: 1.5px solid var(--ink);
+    padding-top: 2px;
+    font-size: 9pt;
+    font-weight: 700;
+    color: var(--ink);
+    min-width: 165px;
+  }
+
+  .sheet-footer {
+    margin-top: 7px;
+    padding-top: 5px;
+    border-top: 1.5px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8.8pt;
+    color: var(--muted);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .brand-mark {
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .folder-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(2, 6, 23, 0.82);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .folder-modal.open {
+    display: flex;
+  }
+
+  .folder-card {
+    width: min(440px, 100%);
+    background: #0f172a;
+    border: 2px solid #38bdf8;
+    border-radius: 14px;
+    padding: 22px 18px;
+    text-align: center;
+    box-shadow: 0 0 36px rgba(56, 189, 248, 0.45);
+  }
+
+  .folder-anim {
+    font-size: 46px;
+    display: inline-block;
+    animation: folderBounce 0.8s ease-in-out infinite alternate;
+  }
+
+  @keyframes folderBounce {
+    from { transform: translateY(0) scale(0.95); }
+    to { transform: translateY(-8px) scale(1.08); }
+  }
+
+  .name-chip {
+    margin: 10px 0;
+    padding: 8px 10px;
+    background: #020617;
+    border: 1px dashed #38bdf8;
+    border-radius: 8px;
+    font-family: "Courier New", monospace;
+    font-size: 12.5px;
+    color: #7dd3fc;
+    word-break: break-all;
+  }
+
+  body.bw-mode .a4-card,
+  body.bw-mode .a4-card * {
+    filter: grayscale(100%) !important;
+  }
+
+  body.bw-mode .a4-card {
+    --accent: #000000 !important;
+    --soft: #ffffff !important;
+    --ink: #000000 !important;
+    --muted: #111111 !important;
+    --line: #000000 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  @media (max-width: 640px) {
+    .a4-stage {
+      display: block;
+      padding: 10px 6px 40px;
     }
+    .a4-card {
+      width: 100%;
+      padding: 10px 8px;
+    }
+    .sheet-header {
+      flex-direction: column-reverse;
+      text-align: center;
+    }
+    .signature-zone {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .sig-box {
+      text-align: left;
+    }
+  }
 
+  @page {
+    size: A4 portrait;
+    margin: 6.5mm 7.5mm;
+  }
+
+  @media print {
+    body {
+      background: #ffffff !important;
+    }
+    .print-bar,
+    .folder-modal {
+      display: none !important;
+    }
+    .a4-stage {
+      padding: 0 !important;
+      display: block !important;
+    }
+    .a4-card {
+      width: 100% !important;
+      border: 1.5px solid #0f172a !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 6mm 7mm !important;
+    }
+    .photo-box,
+    .photo-box img {
+      display: block !important;
+      visibility: visible !important;
+    }
     * {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg-canvas);
-      color: var(--text-main);
-      font-family: var(--font-body);
-      font-size: 14px;
-      line-height: 1.55;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
-
-    .print-bar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 12px 16px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-    }
-
-    .print-bar-inner {
-      max-width: 880px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .bar-title {
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .bar-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .btn {
-      border: none;
-      outline: none;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 9px 15px;
-      border-radius: 8px;
-    }
-
-    .btn-color {
-      background: #059669;
-      color: #ffffff;
-    }
-
-    .btn-bw {
-      background: #ffffff;
-      color: #0f172a;
-      border: 1.5px solid #94a3b8;
-    }
-
-    .stage-wrapper {
-      max-width: 860px;
-      margin: 18px auto 36px;
-      padding: 0 12px;
-    }
-
-    .resume-sheet {
-      width: 100%;
-      background: var(--paper-bg);
-      color: var(--text-main);
-      border: 2.5px solid var(--primary);
-      border-radius: 12px;
-      padding: 24px 28px 20px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
-    }
-
-    .resume-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 18px 22px;
-      border-radius: 10px;
-      background: linear-gradient(125deg, var(--primary) 0%, var(--primary-light) 100%);
-      color: #ffffff;
-      margin-bottom: 16px;
-    }
-
-    .header-text {
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-
-    .resume-name {
-      margin: 0 0 6px;
-      font-family: var(--font-heading);
-      font-size: 25px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .resume-role {
-      margin: 0 0 10px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #fde68a;
-    }
-
-    .contact-line {
-      font-size: 12px;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .meta-line {
-      font-size: 12px;
-      color: #f1f5f9;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .photo-box {
-      flex: 0 0 108px;
-      width: 108px;
-      height: 124px;
-      border-radius: 10px;
-      border: 2.5px solid #ffffff;
-      overflow: hidden;
-      background: #1e3a8a;
-    }
-
-    .photo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
-
-    .section-block {
-      margin-bottom: 16px;
-    }
-
-    .section-heading {
-      margin: 0 0 4px;
-      font-family: var(--font-heading);
-      font-size: 14px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--primary);
-    }
-
-    .section-divider {
-      border: 0;
-      border-top: 2px solid var(--primary);
-      margin: 0 0 10px;
-    }
-
-    .summary-text {
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.55;
-    }
-
-    .skills-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .skill-pill {
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      border: 1px solid rgba(15, 61, 110, 0.18);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .entry-card {
-      background: var(--surface-soft);
-      border-left: 4px solid var(--primary);
-      border-radius: 0 8px 8px 0;
-      padding: 10px 14px;
-      margin-bottom: 10px;
-    }
-
-    .entry-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .entry-title {
-      font-weight: 700;
-      font-size: 13.5px;
-    }
-
-    .entry-org {
-      font-weight: 600;
-      font-size: 12.5px;
-      color: var(--primary-light);
-    }
-
-    .entry-period {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 8px;
-      border-radius: 5px;
-    }
-
-    ul.bullet-list {
-      margin: 4px 0 0;
-      padding-left: 18px;
-    }
-
-    ul.bullet-list li {
-      font-size: 12.8px;
-      line-height: 1.5;
-      margin-bottom: 3px;
-    }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    .edu-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-    }
-
-    .edu-table th {
-      background: var(--primary);
-      color: #ffffff;
-      text-align: left;
-      padding: 7px 10px;
-      font-size: 12px;
-    }
-
-    .edu-table td {
-      padding: 7px 10px;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .edu-table tr:nth-child(even) td {
-      background: var(--surface-soft);
-    }
-
-    .copyright-footer {
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1.5px solid var(--border-color);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .toast-banner {
-      position: fixed;
-      bottom: 16px;
-      right: 16px;
-      z-index: 3000;
-      background: #0f172a;
-      color: #ffffff;
-      border: 2px solid #10b981;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      opacity: 0;
-      transform: translateY(14px);
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-
-    .toast-banner.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 640px) {
-      .print-bar-inner {
-        flex-direction: column;
-        align-items: stretch;
-        text-align: center;
-      }
-
-      .bar-buttons {
-        justify-content: center;
-      }
-
-      .resume-header {
-        flex-direction: column-reverse;
-        text-align: center;
-        padding: 16px 14px;
-      }
-
-      .resume-sheet {
-        padding: 16px 14px;
-      }
-    }
-  </style>
+  }
+</style>
 </head>
 <body>
-  <header class="print-bar">
-    <div class="print-bar-inner">
-      <div class="bar-title">AVULA SURESHKUMAR — RESUME</div>
-      <div class="bar-buttons">
-        <button type="button" class="btn btn-color" id="downloadColorPdfBtn">Print / Save Color PDF</button>
-        <button type="button" class="btn btn-bw" id="downloadBwPdfBtn">Print / Save Black &amp; White PDF</button>
+
+<div class="print-bar">
+  <button type="button" class="btn-print btn-color" id="btnColorPdf">Print / Save Colour PDF</button>
+  <button type="button" class="btn-print btn-bw" id="btnBwPdf">Print / Save B/W PDF</button>
+  <button type="button" class="btn-print btn-sync" id="btnRefresh">Sync Live</button>
+  <span class="status-pill" id="syncStatus">Photo Mandatory · Syncing...</span>
+</div>
+
+<div class="folder-modal" id="folderModal">
+  <div class="folder-card">
+    <div class="folder-anim">📁</div>
+    <h3 style="margin:6px 0;color:#38bdf8;" id="modalHeading">Creating Folder &amp; Naming PDF...</h3>
+    <div style="font-size:12px;color:#cbd5e1;">Folder: <strong>sureshkumar Avula resume</strong></div>
+    <div class="name-chip" id="modalFileName">Sureshkumar_Avula_06122026:04:16:00.pdf</div>
+    <div style="font-size:11.5px;color:#94a3b8;" id="modalSubText">Verifying mandatory profile photo &amp; A4 layout...</div>
+  </div>
+</div>
+
+<main class="a4-stage">
+  <article class="a4-card" id="a4Card">
+    <header class="sheet-header">
+      <div class="header-copy">
+        <h1 class="res-name" id="f_full_name">Sureshkumar Avula</h1>
+        <div class="res-role" id="f_headline">AI In-Charge &amp; Faculty (CBSE 417) | IT Coordinator &amp; Lab In-Charge | Java &amp; Selenium Developer/QA Lead | SQL DB Specialist</div>
+        <div class="res-contact" id="f_contact_info">Piduguralla, Palnadu, Andhra Pradesh, India · DOB: 27-07-1994 · Father: Avula Yedukondalu
+Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: https://www.linkedin.com/in/sureshkumar-avula</div>
+      </div>
+      <div class="photo-box" id="photoBox">
+        <img id="profilePhoto" alt="Sureshkumar Avula Mandatory Photo" />
+      </div>
+    </header>
+
+    <div id="sectionsStack"></div>
+
+    <div class="signature-zone">
+      <div class="res-contact" id="f_decl_text">
+        I hereby declare that all the information furnished above is true and accurate to the best of my knowledge and belief.
+      </div>
+      <div class="sig-box">
+        <div class="sig-script" id="f_sig_script">Avula Sureshkumar</div>
+        <div class="sig-line" id="f_sig_label">Signature — Sureshkumar Avula</div>
       </div>
     </div>
-  </header>
 
-  <main class="stage-wrapper">
-    <article class="resume-sheet" id="resumeSheet">
-      <div class="resume-header">
-        <div class="header-text">
-          <h1 class="resume-name" id="rName">AVULA SURESHKUMAR</h1>
-          <div class="resume-role" id="rRole">
-            IT Coordinator · AI &amp; IT Lab In-Charge · Former Team Lead (Google Pixel Watch Project, Virtusa)
-          </div>
-          <div class="contact-line" id="rContact">
-            Mobile: +91 9381998230 | Email: digisuresh1@gmail.com | Location: Piduguralla, Palnadu, AP | GitHub: github.com/digisuresh1-wq
-          </div>
-          <div class="meta-line" id="rMeta">
-            <strong>Father's Name:</strong> Avula Yedukondalu &nbsp;·&nbsp;
-            <strong>Date of Birth:</strong> 29 July 1992 &nbsp;·&nbsp;
-            <strong>Education Medium:</strong> English Medium
-          </div>
-        </div>
+    <footer class="sheet-footer">
+      <span class="brand-mark" id="f_copyright_mark">@ Sureshkumar Avula</span>
+      <span id="footerDate">A4 Verified Print</span>
+    </footer>
+  </article>
+</main>
 
-        <div class="photo-box">
-          <img id="profilePhoto" src="56087.png" alt="Avula Sureshkumar" />
-        </div>
-      </div>
+<script>
+  const DB_STORAGE_KEY = "sureshkumar_8d_100fx_boxadj_v1";
+  const FIREBASE_DB_URL = "";
 
-      <section class="section-block">
-        <h2 class="section-heading">Professional Summary</h2>
-        <hr class="section-divider" />
-        <p class="summary-text" id="rSummary">
-          Results-driven IT professional and educator with experience progressing from Junior Executive to Team Lead in the IT sector (2019–2024), including working at Virtusa India Pvt. Ltd. for Google on the Google Pixel Watch project, alongside academic leadership as IT Coordinator and AI &amp; IT Lab In-Charge (2025–2026) and earlier English faculty &amp; computer/admin support experience (2017–2019). Skilled in Python automation, web development, Firebase, Excel VBA, Generative AI tools, and academic technology systems.
-        </p>
-      </section>
+  const MANDATORY_DEFAULT_PHOTO =
+    "data:image/svg+xml;base64," +
+    btoa(unescape(encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="280" viewBox="0 0 240 280">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1d4ed8"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+        </defs>
+        <rect width="240" height="280" fill="url(#g)"/>
+        <circle cx="120" cy="96" r="44" fill="#fde68a"/>
+        <path d="M50 248 C54 184, 186 184, 190 248 Z" fill="#2563eb"/>
+        <circle cx="104" cy="92" r="4.5" fill="#0f172a"/>
+        <circle cx="136" cy="92" r="4.5" fill="#0f172a"/>
+        <path d="M104 112 Q120 124 136 112" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <rect x="28" y="250" width="184" height="22" rx="6" fill="#38bdf8"/>
+        <text x="120" y="265" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0f172a" text-anchor="middle">SURESHKUMAR AVULA</text>
+      </svg>`
+    )));
 
-      <section class="section-block">
-        <h2 class="section-heading">Core Competencies &amp; Technical Skills</h2>
-        <hr class="section-divider" />
-        <div class="skills-wrap" id="rSkills">
-          <span class="skill-pill">Team Leadership &amp; Operations</span>
-          <span class="skill-pill">Google Pixel Watch Project (Virtusa)</span>
-          <span class="skill-pill">IT Lab &amp; Infrastructure Coordination</span>
-          <span class="skill-pill">Artificial Intelligence (CBSE AI 417)</span>
-          <span class="skill-pill">Generative AI (IIT Patna Certified)</span>
-          <span class="skill-pill">Python &amp; Automation</span>
-          <span class="skill-pill">HTML, CSS, JavaScript &amp; Firebase</span>
-          <span class="skill-pill">Excel VBA &amp; Google Apps Script</span>
-          <span class="skill-pill">English Instruction &amp; Admin Operations</span>
-        </div>
-      </section>
+  const THEMES = [
+    { accent: "#1d4ed8", soft: "#eff6ff", paper: "#ffffff", font: '"Segoe UI", Arial, sans-serif' },
+    { accent: "#047857", soft: "#ecfdf5", paper: "#ffffff", font: 'Georgia, "Times New Roman", serif' },
+    { accent: "#be123c", soft: "#fff1f2", paper: "#ffffff", font: '"Trebuchet MS", Arial, sans-serif' },
+    { accent: "#6d28d9", soft: "#f5f3ff", paper: "#ffffff", font: 'Verdana, Geneva, sans-serif' },
+    { accent: "#b45309", soft: "#fffbeb", paper: "#ffffff", font: 'Georgia, serif' },
+    { accent: "#0f766e", soft: "#f0fdfa", paper: "#ffffff", font: '"Segoe UI", Arial, sans-serif' }
+  ];
 
-      <section class="section-block">
-        <h2 class="section-heading">Professional Experience</h2>
-        <hr class="section-divider" />
-        <div id="rExperience">
-          <div class="entry-card">
-            <div class="entry-head">
-              <div>
-                <span class="entry-title">IT Coordinator &amp; AI / IT Lab In-Charge</span>
-                <span class="entry-org"> — Piduguralla, Andhra Pradesh</span>
-              </div>
-              <span class="entry-period">2025 – 2026</span>
-            </div>
-            <ul class="bullet-list">
-              <li>Managed AI &amp; IT lab operations, smart boards, computer systems, and digital assessment/school workflows.</li>
-              <li>Taught Artificial Intelligence and built automation tools, timetables, progress report pipelines, and digital portals.</li>
-            </ul>
-          </div>
+  const TEXT_3D_STYLES = [
+    "none",
+    "1px 1px 0 #93c5fd, 2px 2px 0 #60a5fa, 3px 3px 6px rgba(15,23,42,0.25)",
+    "0 2px 0 #cbd5e1, 0 4px 8px rgba(15,23,42,0.35)",
+    "0 0 6px rgba(56,189,248,0.85), 2px 2px 4px rgba(15,23,42,0.4)",
+    "1px 1px 0 #fef08a, 2px 2px 0 #d97706, 3px 3px 6px rgba(0,0,0,0.28)"
+  ];
 
-          <div class="entry-card">
-            <div class="entry-head">
-              <div>
-                <span class="entry-title">Junior Executive to Team Lead (Client: Google — Google Pixel Watch)</span>
-                <span class="entry-org"> — Virtusa India Pvt. Ltd. (Last Company, 2024) &amp; IT Career</span>
-              </div>
-              <span class="entry-period">2019 – 2024</span>
-            </div>
-            <ul class="bullet-list">
-              <li>Grew from Junior Executive to Team Lead over five years in enterprise IT operations and quality/workflow execution.</li>
-              <li>Worked at Virtusa India Pvt. Ltd. supporting Google's Google Pixel Watch initiative with structured reporting, escalation handling, and team coordination.</li>
-            </ul>
-          </div>
+  const $ = id => document.getElementById(id);
 
-          <div class="entry-card">
-            <div class="entry-head">
-              <div>
-                <span class="entry-title">English Faculty &amp; Computer / Administrative Support</span>
-                <span class="entry-org"> — Bhashyam Educational Institutions, Piduguralla</span>
-              </div>
-              <span class="entry-period">2017 – 2019</span>
-            </div>
-            <ul class="bullet-list">
-              <li>Delivered English language instruction while supporting computer faculty and institutional administrative operations.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+  // ఫోటో తప్పనిసరిగా ఉండేలా లాక్ చేసే ఫంక్షన్
+  function enforceMandatoryPhoto(photoCandidate) {
+    const img = $("profilePhoto");
+    const validSrc =
+      typeof photoCandidate === "string" &&
+      photoCandidate.trim().length > 20 &&
+      (photoCandidate.startsWith("data:image/") || photoCandidate.startsWith("http"))
+        ? photoCandidate.trim()
+        : MANDATORY_DEFAULT_PHOTO;
 
-      <section class="section-block">
-        <h2 class="section-heading">Academic Qualifications (All English Medium)</h2>
-        <hr class="section-divider" />
-        <div class="table-wrap">
-          <table class="edu-table" id="rEducation">
-            <thead>
-              <tr>
-                <th>Qualification</th>
-                <th>Institution &amp; Board / University</th>
-                <th>Medium</th>
-                <th>Year</th>
-                <th>Score</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>B.Tech</strong></td>
-                <td>Eswar College of Engineering, Kesanupalli, Narasaraopeta (JNTUK)</td>
-                <td>English</td>
-                <td>2012 – 2016</td>
-                <td><strong>79.3%</strong></td>
-              </tr>
-              <tr>
-                <td><strong>Intermediate (10+2)</strong></td>
-                <td>Vidhyardhi Junior College, Piduguralla</td>
-                <td>English</td>
-                <td>Completed 2012</td>
-                <td><strong>80.3%</strong></td>
-              </tr>
-              <tr>
-                <td><strong>Class 10 (SSC)</strong></td>
-                <td>Vidhyardhi Global School, Piduguralla (Classes 5 – 10)</td>
-                <td>English</td>
-                <td>Completed 2010</td>
-                <td><strong>85.0%</strong></td>
-              </tr>
-              <tr>
-                <td><strong>Primary Schooling</strong></td>
-                <td>Vikas Public High School, Piduguralla (Classes 1 – 4)</td>
-                <td>English</td>
-                <td>Classes 1 – 4</td>
-                <td><strong>Completed</strong></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <footer class="copyright-footer">
-        <span>copyright @ Sureshkumar Avula</span>
-        <span>Avula Sureshkumar · +91 9381998230 · digisuresh1@gmail.com</span>
-      </footer>
-    </article>
-  </main>
-
-  <div class="toast-banner" id="toastBanner">Ready</div>
-
-  <script>
-    (function () {
-      const FOLDER_NAME = "sureshkumar Avula resume";
-      const DB_NAME = "ResumePrintFolderDB_v3";
-      const STORE_NAME = "handles";
-
-      function showToast(msg) {
-        const t = document.getElementById("toastBanner");
-        if (!t) return;
-        t.textContent = msg;
-        t.classList.add("show");
-        clearTimeout(t._timer);
-        t._timer = setTimeout(function () { t.classList.remove("show"); }, 4200);
+    img.onerror = () => {
+      if (img.src !== MANDATORY_DEFAULT_PHOTO) {
+        img.src = MANDATORY_DEFAULT_PHOTO;
       }
+    };
 
-      function getFallbackPortraitDataURL() {
-        const canvas = document.createElement("canvas");
-        canvas.width = 240;
-        canvas.height = 280;
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#1e3a8a";
-        ctx.fillRect(0, 0, 240, 280);
-        ctx.fillStyle = "#d99b72";
-        ctx.beginPath();
-        ctx.arc(120, 96, 44, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = "#1e293b";
-        ctx.beginPath();
-        ctx.arc(120, 250, 86, Math.PI, 0);
-        ctx.fill();
-        ctx.fillStyle = "#fde68a";
-        ctx.font = "bold 16px Arial";
-        ctx.textAlign = "center";
-        ctx.fillText("SURESHKUMAR", 120, 260);
-        return canvas.toDataURL("image/jpeg", 0.92);
+    img.src = validSrc;
+    $("photoBox").style.display = "block";
+    img.style.display = "block";
+  }
+
+  function ensurePhotoLoaded() {
+    return new Promise(resolve => {
+      enforceMandatoryPhoto($("profilePhoto").src);
+      const img = $("profilePhoto");
+      if (img.complete && img.naturalWidth > 0) {
+        resolve();
+        return;
       }
+      const timer = setTimeout(() => {
+        enforceMandatoryPhoto(MANDATORY_DEFAULT_PHOTO);
+        resolve();
+      }, 1500);
 
-      const imgEl = document.getElementById("profilePhoto");
-      imgEl.onerror = function () {
-        imgEl.onerror = null;
-        imgEl.src = getFallbackPortraitDataURL();
+      img.onload = () => {
+        clearTimeout(timer);
+        resolve();
       };
+    });
+  }
 
-      function getFormattedFilenames() {
-        const now = new Date();
-        const dd = String(now.getDate()).padStart(2, "0");
-        const mm = String(now.getMonth() + 1).padStart(2, "0");
-        const yyyy = String(now.getFullYear());
-        const hh = String(now.getHours()).padStart(2, "0");
-        const min = String(now.getMinutes()).padStart(2, "0");
-        const ss = String(now.getSeconds()).padStart(2, "0");
+  function renderLinesHtml(rawText) {
+    const clean = String(rawText || "")
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/(div|p|li|h[1-6])>/gi, "\n")
+      .replace(/<[^>]+>/g, "");
+    const lines = clean.split("\n").map(l => l.trim()).filter(Boolean);
+    return lines.map(l => `<span class="line-row">${l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>`).join("");
+  }
 
-        const displayStampName = "Sureshkumar_Avula_" + dd + mm + yyyy + ":" + hh + ":" + min + ":" + ss + ".pdf";
-        const safeFileName = "Sureshkumar_Avula_" + dd + mm + yyyy + "_" + hh + "-" + min + "-" + ss + ".pdf";
-        return { displayStampName: displayStampName, safeFileName: safeFileName };
-      }
+  function applyLiveResume(data) {
+    if (!data) {
+      enforceMandatoryPhoto(MANDATORY_DEFAULT_PHOTO);
+      return;
+    }
 
-      function openHandleDB() {
-        return new Promise(function (resolve, reject) {
-          const req = indexedDB.open(DB_NAME, 1);
-          req.onupgradeneeded = function () { req.result.createObjectStore(STORE_NAME); };
-          req.onsuccess = function () { resolve(req.result); };
-          req.onerror = function () { reject(req.error); };
-        });
-      }
+    const t = THEMES[data.themeIdx] || THEMES[0];
+    document.documentElement.style.setProperty("--accent", data.accent || t.accent);
+    document.documentElement.style.setProperty("--soft", t.soft);
+    document.documentElement.style.setProperty("--paper", t.paper);
+    document.documentElement.style.setProperty("--ink", data.ink || "#0f172a");
+    document.documentElement.style.setProperty("--font", data.font || t.font);
+    document.documentElement.style.setProperty("--page-pad", data.marginPad || "9mm 11mm");
+    document.documentElement.style.setProperty("--page-scale", String(data.pageScale || 1));
+    document.documentElement.style.setProperty("--text-3d", TEXT_3D_STYLES[data.text3dIdx] || "none");
 
-      async function getSavedFolderHandle() {
-        try {
-          const db = await openHandleDB();
-          return await new Promise(function (resolve) {
-            const tx = db.transaction(STORE_NAME, "readonly");
-            const req = tx.objectStore(STORE_NAME).get("targetDir");
-            req.onsuccess = function () { resolve(req.result || null); };
-            req.onerror = function () { resolve(null); };
-          });
-        } catch (e) { return null; }
-      }
+    // ఫోటో తప్పనిసరిగా సెట్ అవుతుంది
+    enforceMandatoryPhoto(data.photo);
 
-      async function saveFolderHandle(handle) {
-        try {
-          const db = await openHandleDB();
-          const tx = db.transaction(STORE_NAME, "readwrite");
-          tx.objectStore(STORE_NAME).put(handle, "targetDir");
-        } catch (e) {}
-      }
-
-      async function resolveTargetSubfolder() {
-        if (!("showDirectoryPicker" in window)) return null;
-        let baseHandle = await getSavedFolderHandle();
-        if (baseHandle) {
-          const perm = await baseHandle.queryPermission({ mode: "readwrite" });
-          if (perm !== "granted") {
-            const reqPerm = await baseHandle.requestPermission({ mode: "readwrite" });
-            if (reqPerm !== "granted") baseHandle = null;
-          }
-        }
-        if (!baseHandle) {
-          showToast("Select base folder (e.g., Downloads) to create/use '" + FOLDER_NAME + "'");
-          baseHandle = await window.showDirectoryPicker({ mode: "readwrite" });
-          await saveFolderHandle(baseHandle);
-        }
-        if (baseHandle.name.toLowerCase() === FOLDER_NAME.toLowerCase()) {
-          return baseHandle;
-        }
-        return await baseHandle.getDirectoryHandle(FOLDER_NAME, { create: true });
-      }
-
-      async function getPhotoJpegDataUrl(isBlackAndWhite) {
-        return new Promise(function (resolve) {
-          const tempImg = new Image();
-          tempImg.crossOrigin = "anonymous";
-          tempImg.onload = function () {
-            try {
-              const c = document.createElement("canvas");
-              c.width = 240;
-              c.height = 280;
-              const ctx = c.getContext("2d");
-              if (isBlackAndWhite) ctx.filter = "grayscale(100%) contrast(115%)";
-              ctx.drawImage(tempImg, 0, 0, c.width, c.height);
-              resolve(c.toDataURL("image/jpeg", 0.94));
-            } catch (err) {
-              resolve(getFallbackPortraitDataURL());
-            }
-          };
-          tempImg.onerror = function () {
-            resolve(getFallbackPortraitDataURL());
-          };
-          tempImg.src = imgEl.src;
-        });
-      }
-
-      function hexToRgb(hex) {
-        const clean = (hex || "#0f3d6e").replace("#", "").trim();
-        if (clean.length !== 6) return [15, 61, 110];
-        return [
-          parseInt(clean.substring(0, 2), 16),
-          parseInt(clean.substring(2, 4), 16),
-          parseInt(clean.substring(4, 6), 16)
-        ];
-      }
-
-      function cleanText(el) {
-        return (el ? el.innerText : "").replace(/\s+/g, " ").trim();
-      }
-
-      // 100% Crisp Native Vector PDF Generator (Zero Text Overlap, Auto Multi-Page Support)
-      async function buildVectorPdfBlob(isBlackAndWhite) {
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-
-        const pageW = 210;
-        const pageH = 297;
-        const margin = 13;
-        const contentW = pageW - margin * 2;
-        const bottomLimit = pageH - 18;
-        let y = margin;
-
-        const cssPrimary = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim();
-        const primaryRgb = isBlackAndWhite ? [25, 25, 25] : hexToRgb(cssPrimary);
-        const accentRgb = isBlackAndWhite ? [60, 60, 60] : [180, 83, 9];
-        const softBgRgb = isBlackAndWhite ? [244, 244, 244] : [244, 248, 253];
-        const badgeBgRgb = isBlackAndWhite ? [232, 232, 232] : [224, 242, 254];
-        const textRgb = [17, 24, 39];
-        const mutedRgb = [55, 65, 81];
-
-        function drawPageBorderAndFooter() {
-          doc.setDrawColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
-          doc.setLineWidth(0.6);
-          doc.rect(8, 8, pageW - 16, pageH - 16);
-
-          doc.setDrawColor(203, 213, 225);
-          doc.setLineWidth(0.3);
-          doc.line(margin, pageH - 14, pageW - margin, pageH - 14);
-
-          doc.setFont("helvetica", "bold");
-          doc.setFontSize(8.5);
-          doc.setTextColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
-          doc.text("copyright @ Sureshkumar Avula", margin, pageH - 10);
-          doc.text("Avula Sureshkumar  |  +91 9381998230  |  digisuresh1@gmail.com", pageW - margin, pageH - 10, { align: "right" });
-        }
-
-        function ensureSpace(neededMm) {
-          if (y + neededMm > bottomLimit) {
-            drawPageBorderAndFooter();
-            doc.addPage();
-            y = margin + 2;
-          }
-        }
-
-        function drawSectionHeader(title) {
-          ensureSpace(14);
-          doc.setFont("helvetica", "bold");
-          doc.setFontSize(11);
-          doc.setTextColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
-          doc.text(title.toUpperCase(), margin, y);
-          y += 2;
-          doc.setDrawColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
-          doc.setLineWidth(0.55);
-          doc.line(margin, y, pageW - margin, y);
-          y += 5.5;
-        }
-
-        // 1. Header Banner Box
-        const headerH = 42;
-        doc.setFillColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
-        doc.roundedRect(margin, y, contentW, headerH, 2.5, 2.5, "F");
-
-        const photoData = await getPhotoJpegDataUrl(isBlackAndWhite);
-        const photoW = 27;
-        const photoH = 32;
-        const photoX = pageW - margin - photoW - 4;
-        const photoY = y + 5;
-        doc.setFillColor(255, 255, 255);
-        doc.rect(photoX - 0.8, photoY - 0.8, photoW + 1.6, photoH + 1.6, "F");
-        doc.addImage(photoData, "JPEG", photoX, photoY, photoW, photoH);
-
-        const headerTextW = contentW - photoW - 14;
-        let hy = y + 8;
-
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(16.5);
-        doc.setTextColor(255, 255, 255);
-        doc.text(cleanText(document.getElementById("rName")), margin + 5, hy);
-        hy += 5.5;
-
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(9.2);
-        if (isBlackAndWhite) {
-          doc.setTextColor(235, 235, 235);
-        } else {
-          doc.setTextColor(253, 230, 138);
-        }
-        const roleLines = doc.splitTextToSize(cleanText(document.getElementById("rRole")), headerTextW);
-        doc.text(roleLines, margin + 5, hy);
-        hy += roleLines.length * 4.2 + 1.5;
-
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(8.3);
-        doc.setTextColor(255, 255, 255);
-        const contactLines = doc.splitTextToSize(cleanText(document.getElementById("rContact")), headerTextW);
-        doc.text(contactLines, margin + 5, hy);
-        hy += contactLines.length * 3.8 + 1.5;
-
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(8.2);
-        doc.setTextColor(241, 245, 249);
-        const metaLines = doc.splitTextToSize(cleanText(document.getElementById("rMeta")), headerTextW);
-        doc.text(metaLines, margin + 5, hy);
-
-        y += headerH + 7;
-
-        // 2. Professional Summary
-        drawSectionHeader("Professional Summary");
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(9.6);
-        doc.setTextColor(textRgb[0], textRgb[1], textRgb[2]);
-        const summaryLines = doc.splitTextToSize(cleanText(document.getElementById("rSummary")), contentW);
-        ensureSpace(summaryLines.length * 4.5 + 4);
-        doc.text(summaryLines, margin, y);
-        y += summaryLines.length * 4.5 + 5;
-
-        // 3. Core Competencies & Technical Skills
-        drawSectionHeader("Core Competencies & Technical Skills");
-        const skillEls = document.querySelectorAll("#rSkills .skill-pill");
-        let sx = margin;
-        const pillH = 6.2;
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(8.4);
-
-        skillEls.forEach(function (pill) {
-          const label = cleanText(pill);
-          const pillW = doc.getTextWidth(label) + 6;
-          if (sx + pillW > pageW - margin) {
-            sx = margin;
-            y += pillH + 2.2;
-          }
-          ensureSpace(pillH + 3);
-          doc.setFillColor(badgeBgRgb[0], badgeBgRgb[1], badgeBgRgb[2]);
-          doc.roundedRect(sx, y - 4.3, pillW, pillH, 2.5, 2.5, "F");
-          doc.setTextColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
-          doc.text(label, sx + 3, y);
-          sx += pillW + 2.5;
-        });
-        y += pillH + 4;
-
-        // 4. Professional Experience
-        drawSectionHeader("Professional Experience");
-        const expCards = document.querySelectorAll("#rExperience .entry-card");
-        expCards.forEach(function (card) {
-          const title = cleanText(card.querySelector(".entry-title"));
-          const org = cleanText(card.querySelector(".entry-org"));
-          const period = cleanText(card.querySelector(".entry-period"));
-          const bullets = Array.from(card.querySelectorAll("li")).map(cleanText);
-
-          doc.setFont("helvetica", "bold");
-          doc.setFontSize(9.8);
-          const titleLines = doc.splitTextToSize(title + " " + org, contentW - 28);
-
-          doc.setFont("helvetica", "normal");
-          doc.setFontSize(9.1);
-          let bulletTotalLines = 0;
-          const wrappedBullets = bullets.map(function (b) {
-            const lines = doc.splitTextToSize("•  " + b, contentW - 8);
-            bulletTotalLines += lines.length;
-            return lines;
-          });
-
-          const cardH = titleLines.length * 4.5 + bulletTotalLines * 4.2 + 7;
-          ensureSpace(cardH + 3);
-
-          doc.setFillColor(softBgRgb[0], softBgRgb[1], softBgRgb[2]);
-          doc.rect(margin, y - 3.5, contentW, cardH, "F");
-          doc.setFillColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
-          doc.rect(margin, y - 3.5, 1.3, cardH, "F");
-
-          doc.setFont("helvetica", "bold");
-          doc.setFontSize(9.6);
-          doc.setTextColor(textRgb[0], textRgb[1], textRgb[2]);
-          doc.text(titleLines, margin + 4, y + 0.5);
-
-          doc.setFont("helvetica", "bold");
-          doc.setFontSize(8.5);
-          doc.setTextColor(accentRgb[0], accentRgb[1], accentRgb[2]);
-          doc.text(period, pageW - margin - 3, y + 0.5, { align: "right" });
-
-          let by = y + titleLines.length * 4.5 + 1.5;
-          doc.setFont("helvetica", "normal");
-          doc.setFontSize(9.1);
-          doc.setTextColor(mutedRgb[0], mutedRgb[1], mutedRgb[2]);
-          wrappedBullets.forEach(function (bLines) {
-            doc.text(bLines, margin + 5, by);
-            by += bLines.length * 4.2 + 0.8;
-          });
-
-          y += cardH + 3;
-        });
-
-        // 5. Academic Qualifications Table
-        drawSectionHeader("Academic Qualifications (All English Medium)");
-        const colWidths = [34, 82, 20, 26, 22];
-        const headers = ["Qualification", "Institution & Board / University", "Medium", "Year", "Score"];
-
-        ensureSpace(12);
-        doc.setFillColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
-        doc.rect(margin, y - 4, contentW, 7.5, "F");
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(8.8);
-        doc.setTextColor(255, 255, 255);
-
-        let tx = margin + 2;
-        headers.forEach(function (h, i) {
-          doc.text(h, tx, y + 1);
-          tx += colWidths[i];
-        });
-        y += 6.5;
-
-        const rows = document.querySelectorAll("#rEducation tbody tr");
-        rows.forEach(function (tr, rIdx) {
-          const cells = Array.from(tr.querySelectorAll("td")).map(cleanText);
-          doc.setFont("helvetica", "normal");
-          doc.setFontSize(8.8);
-
-          const wrappedCells = cells.map(function (cText, cIdx) {
-            return doc.splitTextToSize(cText, colWidths[cIdx] - 3);
-          });
-          const maxLines = Math.max.apply(null, wrappedCells.map(function (w) { return w.length; }));
-          const rowH = maxLines * 4.2 + 3.5;
-
-          ensureSpace(rowH + 1);
-          if (rIdx % 2 === 1) {
-            doc.setFillColor(softBgRgb[0], softBgRgb[1], softBgRgb[2]);
-            doc.rect(margin, y - 3, contentW, rowH, "F");
-          }
-
-          let cx = margin + 2;
-          wrappedCells.forEach(function (lines, cIdx) {
-            doc.setFont("helvetica", (cIdx === 0 || cIdx === 4) ? "bold" : "normal");
-            doc.setTextColor(textRgb[0], textRgb[1], textRgb[2]);
-            doc.text(lines, cx, y + 0.8);
-            cx += colWidths[cIdx];
-          });
-
-          doc.setDrawColor(203, 213, 225);
-          doc.setLineWidth(0.25);
-          doc.line(margin, y + rowH - 3, pageW - margin, y + rowH - 3);
-          y += rowH;
-        });
-
-        drawPageBorderAndFooter();
-        return doc.output("blob");
-      }
-
-      async function loadSyncedDataIfAvailable() {
-        try {
-          const res = await fetch("resume-data.json?t=" + Date.now());
-          if (!res.ok) return;
-          const data = await res.json();
-          if (data.primary) document.documentElement.style.setProperty("--primary", data.primary);
-          if (data.primaryLight) document.documentElement.style.setProperty("--primary-light", data.primaryLight);
-          if (data.accent) document.documentElement.style.setProperty("--accent", data.accent);
-          if (data.name) document.getElementById("rName").innerHTML = data.name;
-          if (data.role) document.getElementById("rRole").innerHTML = data.role;
-          if (data.contact) document.getElementById("rContact").innerHTML = data.contact;
-          if (data.meta) document.getElementById("rMeta").innerHTML = data.meta;
-          if (data.summary) document.getElementById("rSummary").innerHTML = data.summary;
-          if (data.skills) document.getElementById("rSkills").innerHTML = data.skills;
-          if (data.experience) document.getElementById("rExperience").innerHTML = data.experience;
-          if (data.education) document.getElementById("rEducation").innerHTML = data.education;
-          if (data.photo) document.getElementById("profilePhoto").src = data.photo;
-        } catch (e) {}
-      }
-
-      async function exportPDF(isBlackAndWhite) {
-        const names = getFormattedFilenames();
-
-        if (!window.jspdf) {
-          document.title = names.safeFileName.replace(".pdf", "");
-          window.print();
-          return;
-        }
-
-        showToast("Generating crisp " + (isBlackAndWhite ? "Black & White" : "Color") + " PDF...");
-
-        try {
-          const pdfBlob = await buildVectorPdfBlob(isBlackAndWhite);
-          const targetDir = await resolveTargetSubfolder();
-
-          if (targetDir) {
-            const fileHandle = await targetDir.getFileHandle(names.safeFileName, { create: true });
-            const writable = await fileHandle.createWritable();
-            await writable.write(pdfBlob);
-            await writable.close();
-            showToast("Saved inside '" + FOLDER_NAME + "/" + names.safeFileName + "'");
-            return;
-          }
-
-          const blobUrl = URL.createObjectURL(pdfBlob);
-          const a = document.createElement("a");
-          a.href = blobUrl;
-          a.download = names.safeFileName;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 2000);
-          showToast("Downloaded: " + names.safeFileName);
-        } catch (err) {
-          document.title = names.safeFileName.replace(".pdf", "");
-          window.print();
-        }
-      }
-
-      document.getElementById("downloadColorPdfBtn").addEventListener("click", function () {
-        exportPDF(false);
+    if (data.staticFields) {
+      Object.entries(data.staticFields).forEach(([k, val]) => {
+        const el = $("f_" + k);
+        if (el && val) el.innerHTML = val;
       });
+    }
 
-      document.getElementById("downloadBwPdfBtn").addEventListener("click", function () {
-        exportPDF(true);
-      });
+    const stack = $("sectionsStack");
+    stack.innerHTML = "";
+    (data.sections || []).forEach(sec => {
+      const card = document.createElement("section");
+      card.className = "sec-block";
 
-      loadSyncedDataIfAvailable();
-    })();
-  </script>
+      const top = document.createElement("div");
+      top.className = "sec-top";
+      top.innerHTML = `<span class="sec-symbol">${sec.symbol || "📌"}</span><h2 class="sec-heading">${sec.title}</h2>`;
+
+      const body = document.createElement("div");
+      body.className = "sec-body";
+      body.style.fontSize = (sec.scale || 1) + "em";
+      body.style.padding = (sec.padPx || 6) + "px";
+      body.style.transform = `rotate(${Number(sec.rotateDeg) || 0}deg)`;
+      body.innerHTML = renderLinesHtml(sec.body);
+
+      card.append(top, body);
+      stack.appendChild(card);
+    });
+
+    $("syncStatus").textContent = data.savedAt ? `Photo Mandatory · Synced: ${data.savedAt}` : "Photo Mandatory · Live";
+  }
+
+  async function loadLatestData() {
+    let data = null;
+    try {
+      const raw = localStorage.getItem(DB_STORAGE_KEY);
+      if (raw) data = JSON.parse(raw);
+    } catch (e) {}
+
+    if (FIREBASE_DB_URL) {
+      try {
+        const res = await fetch(FIREBASE_DB_URL + ".json?t=" + Date.now());
+        if (res.ok) {
+          const cloud = await res.json();
+          if (cloud && Array.isArray(cloud.sections)) data = cloud;
+        }
+      } catch (e) {}
+    }
+
+    applyLiveResume(data);
+  }
+
+  function buildFileNames() {
+    const now = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    const dd = pad(now.getDate());
+    const mm = pad(now.getMonth() + 1);
+    const yyyy = now.getFullYear();
+    const hh = pad(now.getHours());
+    const min = pad(now.getMinutes());
+    const ss = pad(now.getSeconds());
+    return {
+      display: `Sureshkumar_Avula_${dd}${mm}${yyyy}:${hh}:${min}:${ss}.pdf`,
+      safeOs: `Sureshkumar_Avula_${dd}${mm}${yyyy}_${hh}_${min}_${ss}.pdf`
+    };
+  }
+
+  async function exportAndSaveInFolder(mode) {
+    await ensurePhotoLoaded();
+
+    const isBw = mode === "bw";
+    document.body.classList.toggle("bw-mode", isBw);
+
+    const names = buildFileNames();
+    $("modalFileName").textContent = names.display;
+    $("modalHeading").textContent = isBw ? "Creating Folder & B/W PDF..." : "Creating Folder & Colour PDF...";
+    $("modalSubText").textContent = "Creating folder 'sureshkumar Avula resume'...";
+    $("folderModal").classList.add("open");
+
+    await new Promise(r => setTimeout(r, 450));
+
+    const element = $("a4Card");
+    const opt = {
+      margin: [6, 6, 6, 6],
+      filename: names.safeOs,
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true, allowTaint: true, logging: false },
+      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+      pagebreak: { mode: ["avoid-all", "css", "legacy"] }
+    };
+
+    try {
+      if (window.showDirectoryPicker) {
+        const rootDir = await window.showDirectoryPicker({ mode: "readwrite" });
+        const targetFolder = await rootDir.getDirectoryHandle("sureshkumar Avula resume", { create: true });
+        $("modalSubText").textContent = "Folder 'sureshkumar Avula resume' created! Saving PDF inside...";
+
+        const pdfBlob = await html2pdf().set(opt).from(element).outputPdf("blob");
+        const fileHandle = await targetFolder.getFileHandle(names.safeOs, { create: true });
+        const writable = await fileHandle.createWritable();
+        await writable.write(pdfBlob);
+        await writable.close();
+
+        $("modalHeading").textContent = "Saved Inside Folder!";
+        $("modalSubText").textContent = `Saved in: sureshkumar Avula resume/${names.safeOs}`;
+        setTimeout(() => {
+          $("folderModal").classList.remove("open");
+          document.body.classList.remove("bw-mode");
+        }, 1600);
+        return;
+      }
+    } catch (err) {}
+
+    $("modalSubText").textContent = "Downloading PDF (Save inside 'sureshkumar Avula resume' folder)...";
+    await html2pdf().set(opt).from(element).save();
+
+    setTimeout(() => {
+      $("folderModal").classList.remove("open");
+      document.body.classList.remove("bw-mode");
+    }, 1000);
+  }
+
+  $("btnColorPdf").addEventListener("click", () => exportAndSaveInFolder("colour"));
+  $("btnBwPdf").addEventListener("click", () => exportAndSaveInFolder("bw"));
+  $("btnRefresh").addEventListener("click", loadLatestData);
+
+  window.addEventListener("storage", e => {
+    if (e.key === DB_STORAGE_KEY) loadLatestData();
+  });
+
+  // స్టార్టప్‌లోనే ఫోటో తప్పనిసరిగా ఉండేలా సెట్ చేసి ఆపై డేటా సింక్ అవుతుంది
+  enforceMandatoryPhoto(MANDATORY_DEFAULT_PHOTO);
+  loadLatestData();
+</script>
 </body>
 </html>
