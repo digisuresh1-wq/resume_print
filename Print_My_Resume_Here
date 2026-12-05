@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avula Sureshkumar — Resume</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+
+  <style>
+    :root {
+      --primary: #0f3d6e;
+      --primary-light: #1e6091;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --bg-canvas: #eef2f7;
+      --paper-bg: #ffffff;
+      --surface-soft: #f8fafc;
+      --text-main: #111827;
+      --border-color: #cbd5e1;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+      --font-body: 'Poppins', sans-serif;
+      --font-heading: 'Montserrat', sans-serif;
+      --font-size-base: 14px;
+      --page-border-style: 3px solid #0f3d6e;
+      --page-border-radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: var(--font-size-base);
+      line-height: 1.55;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .print-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .print-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bar-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      letter-spacing: 0.3px;
+    }
+
+    .bar-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1.5px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3); }
+    .btn:active { transform: scale(0.97); }
+    .btn-color { background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; }
+    .btn-bw { background: #f8fafc; color: #0f172a; border: 1.5px solid #94a3b8; }
+
+    .stage-wrapper {
+      max-width: 920px;
+      margin: 22px auto 40px;
+      padding: 0 14px;
+    }
+
+    .resume-sheet {
+      background: var(--paper-bg);
+      color: var(--text-main);
+      border: var(--page-border-style);
+      border-radius: var(--page-border-radius);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+      padding: 28px 34px 24px;
+    }
+
+    .resume-sheet.bw-mode {
+      filter: grayscale(100%) contrast(120%);
+      border-color: #111111 !important;
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+
+    .resume-sheet.bw-mode .resume-header {
+      background: #1f2937 !important;
+      color: #ffffff !important;
+    }
+
+    .resume-sheet.bw-mode .resume-role { color: #f3f4f6 !important; }
+    .resume-sheet.bw-mode .section-heading,
+    .resume-sheet.bw-mode .copyright-footer { color: #000000 !important; }
+    .resume-sheet.bw-mode .section-divider { border-top-color: #000000 !important; }
+    .resume-sheet.bw-mode .entry-card { border-left-color: #000000 !important; background: #f9fafb !important; }
+    .resume-sheet.bw-mode .entry-period,
+    .resume-sheet.bw-mode .skill-pill {
+      background: #e5e7eb !important;
+      color: #000000 !important;
+      border-color: #9ca3af !important;
+    }
+    .resume-sheet.bw-mode .edu-table th { background: #111827 !important; color: #ffffff !important; }
+
+    .resume-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 22px;
+      align-items: center;
+      padding: 18px 22px;
+      border-radius: 12px;
+      background: linear-gradient(125deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .resume-name {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .resume-role {
+      margin: 6px 0 10px;
+      font-size: 13.8px;
+      font-weight: 600;
+      color: #fde68a;
+    }
+
+    .contact-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 12px;
+      color: #ffffff;
+    }
+
+    .meta-strip {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      font-size: 11.8px;
+      color: #f1f5f9;
+    }
+
+    .photo-frame {
+      width: 118px;
+      height: 134px;
+      border-radius: 12px;
+      border: 3px solid #ffffff;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .section-block { margin-bottom: 15px; }
+
+    .section-heading {
+      margin: 0 0 5px;
+      font-family: var(--font-heading);
+      font-size: 14.8px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--primary);
+    }
+
+    .section-divider {
+      border: none;
+      border-top: 2px solid var(--primary);
+      margin: 0 0 10px;
+    }
+
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .skill-pill {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid rgba(15, 61, 110, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.8px;
+      font-weight: 600;
+    }
+
+    .entry-card {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+
+    .entry-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .entry-title { font-weight: 700; font-size: 13.6px; }
+    .entry-org { font-weight: 600; font-size: 12.6px; color: var(--primary-light); }
+    .entry-period {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    ul.bullet-list { margin: 5px 0 0; padding-left: 18px; }
+    ul.bullet-list li { margin-bottom: 3.5px; font-size: 12.8px; }
+
+    .edu-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .edu-table th { background: var(--primary); color: #ffffff; text-align: left; padding: 7px 10px; font-size: 12px; }
+    .edu-table td { padding: 7px 10px; border-bottom: 1px solid var(--border-color); }
+    .edu-table tr:nth-child(even) td { background: var(--surface-soft); }
+
+    .copyright-footer {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1.5px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 3000;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 2px solid #10b981;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast-banner.show { opacity: 1; transform: translateY(0); }
+
+    @media print {
+      @page { size: A4 portrait; margin: 8mm; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      .print-bar, .toast-banner { display: none !important; }
+      .stage-wrapper { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      .resume-sheet { box-shadow: none !important; width: 100% !important; padding: 16px 20px !important; }
+    }
+
+    @media (max-width: 680px) {
+      .resume-header { grid-template-columns: 1fr; text-align: center; }
+      .contact-chips, .meta-strip { justify-content: center; }
+      .photo-column { display: flex; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="print-bar">
+    <div class="print-bar-inner">
+      <div class="bar-title">AVULA SURESHKUMAR — RESUME</div>
+      <div class="bar-buttons">
+        <button type="button" class="btn btn-color" id="downloadColorPdfBtn">Print / Save Color PDF</button>
+        <button type="button" class="btn btn-bw" id="downloadBwPdfBtn">Print / Save Black &amp; White PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage-wrapper">
+    <article class="resume-sheet" id="resumeSheet">
+      <div class="resume-header">
+        <div>
+          <h1 class="resume-name" id="rName">AVULA SURESHKUMAR</h1>
+          <div class="resume-role" id="rRole">
+            IT Coordinator · AI &amp; IT Lab In-Charge · Former Team Lead (Google Pixel Watch Project, Virtusa)
+          </div>
+          <div class="contact-chips" id="rContact">
+            <span>Mobile: +91 9381998230</span>
+            <span>|</span>
+            <span>Email: digisuresh1@gmail.com</span>
+            <span>|</span>
+            <span>Location: Piduguralla, Palnadu, AP</span>
+            <span>|</span>
+            <span>GitHub: github.com/digisuresh1-wq</span>
+          </div>
+          <div class="meta-strip" id="rMeta">
+            <span><strong>Father's Name:</strong> Avula Yedukondalu</span>
+            <span><strong>Date of Birth:</strong> 29 July 1992</span>
+            <span><strong>Education Medium:</strong> English Medium</span>
+          </div>
+        </div>
+
+        <div class="photo-column">
+          <div class="photo-frame">
+            <img id="profilePhoto" src="56087.png" alt="Avula Sureshkumar" />
+          </div>
+        </div>
+      </div>
+
+      <section class="section-block">
+        <h2 class="section-heading">Professional Summary</h2>
+        <hr class="section-divider" />
+        <p style="margin:0" id="rSummary">
+          Results-driven IT professional and educator with experience progressing from Junior Executive to Team Lead in the IT sector (2019–2024), including working at Virtusa India Pvt. Ltd. for Google on the Google Pixel Watch project, alongside academic leadership as IT Coordinator and AI &amp; IT Lab In-Charge (2025–2026) and earlier English faculty &amp; computer/admin support experience (2017–2019). Skilled in Python automation, web development, Firebase, Excel VBA, Generative AI tools, and academic technology systems.
+        </p>
+      </section>
+
+      <section class="section-block">
+        <h2 class="section-heading">Core Competencies &amp; Technical Skills</h2>
+        <hr class="section-divider" />
+        <div class="skills-grid" id="rSkills">
+          <span class="skill-pill">Team Leadership &amp; Operations</span>
+          <span class="skill-pill">Google Pixel Watch Project (Virtusa)</span>
+          <span class="skill-pill">IT Lab &amp; Infrastructure Coordination</span>
+          <span class="skill-pill">Artificial Intelligence (CBSE AI 417)</span>
+          <span class="skill-pill">Generative AI (IIT Patna Certified)</span>
+          <span class="skill-pill">Python &amp; Automation</span>
+          <span class="skill-pill">HTML, CSS, JavaScript &amp; Firebase</span>
+          <span class="skill-pill">Excel VBA &amp; Google Apps Script</span>
+          <span class="skill-pill">English Instruction &amp; Admin Operations</span>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="section-heading">Professional Experience</h2>
+        <hr class="section-divider" />
+        <div id="rExperience">
+          <div class="entry-card">
+            <div class="entry-top">
+              <div>
+                <span class="entry-title">IT Coordinator &amp; AI / IT Lab In-Charge</span>
+                <span class="entry-org"> — Piduguralla, Andhra Pradesh</span>
+              </div>
+              <span class="entry-period">2025 – 2026</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Managed AI &amp; IT lab operations, smart boards, computer systems, and digital assessment/school workflows.</li>
+              <li>Taught Artificial Intelligence and built automation tools, timetables, progress report pipelines, and digital portals.</li>
+            </ul>
+          </div>
+
+          <div class="entry-card">
+            <div class="entry-top">
+              <div>
+                <span class="entry-title">Junior Executive to Team Lead (Client: Google — Google Pixel Watch)</span>
+                <span class="entry-org"> — Virtusa India Pvt. Ltd. (Last Company, 2024) &amp; IT Career</span>
+              </div>
+              <span class="entry-period">2019 – 2024</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Grew from Junior Executive to Team Lead over five years in enterprise IT operations and quality/workflow execution.</li>
+              <li>Worked at Virtusa India Pvt. Ltd. supporting Google's Google Pixel Watch initiative with structured reporting, escalation handling, and team coordination.</li>
+            </ul>
+          </div>
+
+          <div class="entry-card">
+            <div class="entry-top">
+              <div>
+                <span class="entry-title">English Faculty &amp; Computer / Administrative Support</span>
+                <span class="entry-org"> — Bhashyam Educational Institutions, Piduguralla</span>
+              </div>
+              <span class="entry-period">2017 – 2019</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Delivered English language instruction while supporting computer faculty and institutional administrative operations.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="section-heading">Academic Qualifications (All English Medium)</h2>
+        <hr class="section-divider" />
+        <table class="edu-table" id="rEducation">
+          <thead>
+            <tr>
+              <th>Qualification</th>
+              <th>Institution &amp; Board / University</th>
+              <th>Medium</th>
+              <th>Year</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>B.Tech</strong></td>
+              <td>Eswar College of Engineering, Kesanupalli, Narasaraopeta (JNTUK)</td>
+              <td>English</td>
+              <td>2012 – 2016</td>
+              <td><strong>79.3%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Intermediate (10+2)</strong></td>
+              <td>Vidhyardhi Junior College, Piduguralla</td>
+              <td>English</td>
+              <td>Completed 2012</td>
+              <td><strong>80.3%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Class 10 (SSC)</strong></td>
+              <td>Vidhyardhi Global School, Piduguralla (Classes 5 – 10)</td>
+              <td>English</td>
+              <td>Completed 2010</td>
+              <td><strong>85.0%</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Primary Schooling</strong></td>
+              <td>Vikas Public High School, Piduguralla (Classes 1 – 4)</td>
+              <td>English</td>
+              <td>Classes 1 – 4</td>
+              <td><strong>Completed</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <footer class="copyright-footer">
+        <span>copyright @ Sureshkumar Avula</span>
+        <span>Avula Sureshkumar · +91 9381998230 · digisuresh1@gmail.com</span>
+      </footer>
+    </article>
+  </main>
+
+  <div class="toast-banner" id="toastBanner">Ready</div>
+
+  <script>
+    (function () {
+      const FOLDER_NAME = "sureshkumar Avula resume";
+      const DB_NAME = "ResumePrintFolderDB";
+      const STORE_NAME = "handles";
+
+      function showToast(msg) {
+        const t = document.getElementById("toastBanner");
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(t._timer);
+        t._timer = setTimeout(function () { t.classList.remove("show"); }, 4000);
+      }
+
+      function getFormattedFilenames() {
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, "0");
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const yyyy = String(now.getFullYear());
+        const hh = String(now.getHours()).padStart(2, "0");
+        const min = String(now.getMinutes()).padStart(2, "0");
+        const ss = String(now.getSeconds()).padStart(2, "0");
+
+        const requestedName = "Sureshkumar_Avula_" + dd + mm + yyyy + ":" + hh + ":" + min + ":" + ss + ".pdf";
+        const safeOsName = "Sureshkumar_Avula_" + dd + mm + yyyy + "_" + hh + "-" + min + "-" + ss + ".pdf";
+        return { requestedName: requestedName, safeOsName: safeOsName };
+      }
+
+      function openHandleDB() {
+        return new Promise(function (resolve, reject) {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = function () {
+            req.result.createObjectStore(STORE_NAME);
+          };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { reject(req.error); };
+        });
+      }
+
+      async function getSavedFolderHandle() {
+        try {
+          const db = await openHandleDB();
+          return await new Promise(function (resolve) {
+            const tx = db.transaction(STORE_NAME, "readonly");
+            const req = tx.objectStore(STORE_NAME).get("targetDir");
+            req.onsuccess = function () { resolve(req.result || null); };
+            req.onerror = function () { resolve(null); };
+          });
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function saveFolderHandle(handle) {
+        try {
+          const db = await openHandleDB();
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          tx.objectStore(STORE_NAME).put(handle, "targetDir");
+        } catch (e) {}
+      }
+
+      async function resolveTargetSubfolder() {
+        if (!("showDirectoryPicker" in window)) return null;
+
+        let baseHandle = await getSavedFolderHandle();
+        if (baseHandle) {
+          const perm = await baseHandle.queryPermission({ mode: "readwrite" });
+          if (perm !== "granted") {
+            const reqPerm = await baseHandle.requestPermission({ mode: "readwrite" });
+            if (reqPerm !== "granted") baseHandle = null;
+          }
+        }
+
+        if (!baseHandle) {
+          showToast("Select your base folder (e.g., Downloads) to create/use '" + FOLDER_NAME + "'");
+          baseHandle = await window.showDirectoryPicker({ mode: "readwrite" });
+          await saveFolderHandle(baseHandle);
+        }
+
+        if (baseHandle.name.toLowerCase() === FOLDER_NAME.toLowerCase()) {
+          return baseHandle;
+        }
+        return await baseHandle.getDirectoryHandle(FOLDER_NAME, { create: true });
+      }
+
+      async function loadSyncedDataIfAvailable() {
+        try {
+          const res = await fetch("resume-data.json?t=" + Date.now());
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data.primary) document.documentElement.style.setProperty("--primary", data.primary);
+          if (data.primaryLight) document.documentElement.style.setProperty("--primary-light", data.primaryLight);
+          if (data.accent) document.documentElement.style.setProperty("--accent", data.accent);
+          if (data.fontBody) document.documentElement.style.setProperty("--font-body", data.fontBody);
+          if (data.fontHeading) document.documentElement.style.setProperty("--font-heading", data.fontHeading);
+          if (data.name) document.getElementById("rName").innerHTML = data.name;
+          if (data.role) document.getElementById("rRole").innerHTML = data.role;
+          if (data.contact) document.getElementById("rContact").innerHTML = data.contact;
+          if (data.meta) document.getElementById("rMeta").innerHTML = data.meta;
+          if (data.summary) document.getElementById("rSummary").innerHTML = data.summary;
+          if (data.skills) document.getElementById("rSkills").innerHTML = data.skills;
+          if (data.experience) document.getElementById("rExperience").innerHTML = data.experience;
+          if (data.education) document.getElementById("rEducation").innerHTML = data.education;
+          if (data.photo) document.getElementById("profilePhoto").src = data.photo;
+        } catch (e) {}
+      }
+
+      async function exportPDF(isBlackAndWhite) {
+        const sheet = document.getElementById("resumeSheet");
+        const names = getFormattedFilenames();
+
+        if (isBlackAndWhite) {
+          sheet.classList.add("bw-mode");
+        } else {
+          sheet.classList.remove("bw-mode");
+        }
+
+        if (typeof html2pdf === "undefined") {
+          document.title = names.safeOsName.replace(".pdf", "");
+          window.print();
+          sheet.classList.remove("bw-mode");
+          return;
+        }
+
+        showToast("Preparing " + (isBlackAndWhite ? "Black & White" : "Color") + " PDF: " + names.requestedName);
+
+        const opt = {
+          margin: [6, 6, 6, 6],
+          filename: names.requestedName,
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, allowTaint: true, backgroundColor: "#ffffff" },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+        };
+
+        try {
+          const targetDir = await resolveTargetSubfolder();
+          if (targetDir) {
+            const pdfBlob = await html2pdf().set(opt).from(sheet).outputPdf("blob");
+            const fileHandle = await targetDir.getFileHandle(names.safeOsName, { create: true });
+            const writable = await fileHandle.createWritable();
+            await writable.write(pdfBlob);
+            await writable.close();
+            sheet.classList.remove("bw-mode");
+            showToast("Saved inside '" + FOLDER_NAME + "/" + names.safeOsName + "'");
+            return;
+          }
+        } catch (folderErr) {
+          // Falls back to standard browser download if folder access is declined or unsupported
+        }
+
+        try {
+          await html2pdf().set(opt).from(sheet).save();
+          showToast("Downloaded: " + names.safeOsName + " (Check Downloads folder)");
+        } catch (err) {
+          document.title = names.safeOsName.replace(".pdf", "");
+          window.print();
+        } finally {
+          sheet.classList.remove("bw-mode");
+        }
+      }
+
+      document.getElementById("downloadColorPdfBtn").addEventListener("click", function () {
+        exportPDF(false);
+      });
+
+      document.getElementById("downloadBwPdfBtn").addEventListener("click", function () {
+        exportPDF(true);
+      });
+
+      loadSyncedDataIfAvailable();
+    })();
+  </script>
+</body>
+</html>
