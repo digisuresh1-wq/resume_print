@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <!-- Native Vector jsPDF (No html2canvas text overlap bugs) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 
   <style>
@@ -31,10 +31,6 @@
 
     * {
       box-sizing: border-box;
-      letter-spacing: 0 !important;
-      word-spacing: normal;
-      overflow-wrap: break-word;
-      word-wrap: break-word;
     }
 
     html, body {
@@ -43,25 +39,24 @@
       background: var(--bg-canvas);
       color: var(--text-main);
       font-family: var(--font-body);
-      font-size: 13px;
-      line-height: 1.45;
+      font-size: 14px;
+      line-height: 1.55;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
 
-    /* Top Bar */
     .print-bar {
       position: sticky;
       top: 0;
       z-index: 1000;
       background: #0f172a;
       color: #ffffff;
-      padding: 10px 14px;
+      padding: 12px 16px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
     }
 
     .print-bar-inner {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -72,7 +67,7 @@
 
     .bar-title {
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 14px;
     }
 
     .bar-buttons {
@@ -86,11 +81,10 @@
       outline: none;
       cursor: pointer;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 8px 14px;
-      border-radius: 7px;
-      line-height: 1.2;
+      padding: 9px 15px;
+      border-radius: 8px;
     }
 
     .btn-color {
@@ -104,11 +98,10 @@
       border: 1.5px solid #94a3b8;
     }
 
-    /* Resume Sheet */
     .stage-wrapper {
-      max-width: 820px;
-      margin: 16px auto 32px;
-      padding: 0 10px;
+      max-width: 860px;
+      margin: 18px auto 36px;
+      padding: 0 12px;
     }
 
     .resume-sheet {
@@ -116,65 +109,21 @@
       background: var(--paper-bg);
       color: var(--text-main);
       border: 2.5px solid var(--primary);
-      border-radius: 10px;
-      padding: 18px 22px 16px;
+      border-radius: 12px;
+      padding: 24px 28px 20px;
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
     }
 
-    /* Black & White Mode */
-    .resume-sheet.bw-mode {
-      filter: grayscale(100%) contrast(115%);
-      border-color: #111111 !important;
-      background: #ffffff !important;
-      color: #000000 !important;
-    }
-
-    .resume-sheet.bw-mode .resume-header {
-      background: #1f2937 !important;
-      color: #ffffff !important;
-    }
-
-    .resume-sheet.bw-mode .resume-role {
-      color: #f9fafb !important;
-    }
-
-    .resume-sheet.bw-mode .section-heading,
-    .resume-sheet.bw-mode .copyright-footer {
-      color: #000000 !important;
-    }
-
-    .resume-sheet.bw-mode .section-divider {
-      border-top-color: #000000 !important;
-    }
-
-    .resume-sheet.bw-mode .entry-card {
-      border-left-color: #000000 !important;
-      background: #f9fafb !important;
-    }
-
-    .resume-sheet.bw-mode .entry-period,
-    .resume-sheet.bw-mode .skill-pill {
-      background: #e5e7eb !important;
-      color: #000000 !important;
-      border-color: #9ca3af !important;
-    }
-
-    .resume-sheet.bw-mode .edu-table th {
-      background: #111827 !important;
-      color: #ffffff !important;
-    }
-
-    /* Header */
     .resume-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 14px 18px;
-      border-radius: 9px;
+      gap: 18px;
+      padding: 18px 22px;
+      border-radius: 10px;
       background: linear-gradient(125deg, var(--primary) 0%, var(--primary-light) 100%);
       color: #ffffff;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .header-text {
@@ -183,42 +132,38 @@
     }
 
     .resume-name {
-      margin: 0 0 4px;
+      margin: 0 0 6px;
       font-family: var(--font-heading);
-      font-size: 23px;
+      font-size: 25px;
       font-weight: 800;
-      line-height: 1.2;
       color: #ffffff;
     }
 
     .resume-role {
-      margin: 0 0 8px;
-      font-size: 12px;
+      margin: 0 0 10px;
+      font-size: 13px;
       font-weight: 600;
-      line-height: 1.35;
       color: #fde68a;
     }
 
     .contact-line {
-      font-size: 11px;
-      line-height: 1.45;
+      font-size: 12px;
       color: #ffffff;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .meta-line {
-      font-size: 11px;
-      line-height: 1.4;
+      font-size: 12px;
       color: #f1f5f9;
-      padding-top: 6px;
+      padding-top: 8px;
       border-top: 1px solid rgba(255, 255, 255, 0.25);
     }
 
     .photo-box {
-      flex: 0 0 98px;
-      width: 98px;
-      height: 112px;
-      border-radius: 9px;
+      flex: 0 0 108px;
+      width: 108px;
+      height: 124px;
+      border-radius: 10px;
       border: 2.5px solid #ffffff;
       overflow: hidden;
       background: #1e3a8a;
@@ -232,62 +177,53 @@
       display: block;
     }
 
-    /* Sections */
     .section-block {
-      margin-bottom: 11px;
-      break-inside: avoid;
-      page-break-inside: avoid;
+      margin-bottom: 16px;
     }
 
     .section-heading {
-      margin: 0 0 3px;
+      margin: 0 0 4px;
       font-family: var(--font-heading);
-      font-size: 12.5px;
+      font-size: 14px;
       font-weight: 800;
       text-transform: uppercase;
-      line-height: 1.25;
       color: var(--primary);
     }
 
     .section-divider {
       border: 0;
-      border-top: 1.5px solid var(--primary);
-      margin: 0 0 7px;
+      border-top: 2px solid var(--primary);
+      margin: 0 0 10px;
     }
 
     .summary-text {
       margin: 0;
-      font-size: 12px;
-      line-height: 1.45;
+      font-size: 13px;
+      line-height: 1.55;
     }
 
-    /* Skills */
     .skills-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 7px;
     }
 
     .skill-pill {
       background: var(--badge-bg);
       color: var(--badge-text);
       border: 1px solid rgba(15, 61, 110, 0.18);
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
-      line-height: 1.25;
     }
 
-    /* Experience */
     .entry-card {
       background: var(--surface-soft);
-      border-left: 3.5px solid var(--primary);
-      border-radius: 0 6px 6px 0;
-      padding: 7px 11px;
-      margin-bottom: 7px;
-      break-inside: avoid;
-      page-break-inside: avoid;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin-bottom: 10px;
     }
 
     .entry-head {
@@ -295,44 +231,41 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
-      gap: 6px;
-      margin-bottom: 3px;
+      gap: 8px;
+      margin-bottom: 4px;
     }
 
     .entry-title {
       font-weight: 700;
-      font-size: 12px;
-      line-height: 1.3;
+      font-size: 13.5px;
     }
 
     .entry-org {
       font-weight: 600;
-      font-size: 11.5px;
+      font-size: 12.5px;
       color: var(--primary-light);
     }
 
     .entry-period {
-      font-size: 10.8px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 2px 7px;
-      border-radius: 4px;
-      white-space: nowrap;
+      padding: 2px 8px;
+      border-radius: 5px;
     }
 
     ul.bullet-list {
-      margin: 2px 0 0;
-      padding-left: 16px;
+      margin: 4px 0 0;
+      padding-left: 18px;
     }
 
     ul.bullet-list li {
-      font-size: 11.6px;
-      line-height: 1.4;
-      margin-bottom: 2px;
+      font-size: 12.8px;
+      line-height: 1.5;
+      margin-bottom: 3px;
     }
 
-    /* Education Table */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -341,51 +274,40 @@
     .edu-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 11.4px;
+      font-size: 12.5px;
     }
 
     .edu-table th {
       background: var(--primary);
       color: #ffffff;
       text-align: left;
-      padding: 5px 8px;
-      font-size: 11px;
-      font-weight: 700;
+      padding: 7px 10px;
+      font-size: 12px;
     }
 
     .edu-table td {
-      padding: 5px 8px;
+      padding: 7px 10px;
       border-bottom: 1px solid var(--border-color);
-      line-height: 1.35;
-    }
-
-    .edu-table tr {
-      break-inside: avoid;
-      page-break-inside: avoid;
     }
 
     .edu-table tr:nth-child(even) td {
       background: var(--surface-soft);
     }
 
-    /* Footer */
     .copyright-footer {
-      margin-top: 10px;
-      padding-top: 8px;
+      margin-top: 14px;
+      padding-top: 10px;
       border-top: 1.5px solid var(--border-color);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      font-size: 11px;
+      gap: 8px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--primary);
-      break-inside: avoid;
-      page-break-inside: avoid;
     }
 
-    /* Toast */
     .toast-banner {
       position: fixed;
       bottom: 16px;
@@ -396,7 +318,7 @@
       border: 2px solid #10b981;
       padding: 10px 14px;
       border-radius: 8px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       opacity: 0;
       transform: translateY(14px);
@@ -409,7 +331,6 @@
       transform: translateY(0);
     }
 
-    /* Mobile Responsive Rules */
     @media (max-width: 640px) {
       .print-bar-inner {
         flex-direction: column;
@@ -424,51 +345,11 @@
       .resume-header {
         flex-direction: column-reverse;
         text-align: center;
-        padding: 14px;
-      }
-
-      .meta-line {
-        text-align: center;
+        padding: 16px 14px;
       }
 
       .resume-sheet {
-        padding: 14px 12px;
-      }
-    }
-
-    /* Browser Print Rules */
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 6mm;
-      }
-
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
-      body {
-        background: #ffffff !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-
-      .print-bar,
-      .toast-banner {
-        display: none !important;
-      }
-
-      .stage-wrapper {
-        max-width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-
-      .resume-sheet {
-        box-shadow: none !important;
-        width: 100% !important;
-        padding: 12px 16px !important;
+        padding: 16px 14px;
       }
     }
   </style>
@@ -503,7 +384,7 @@
         </div>
 
         <div class="photo-box">
-          <img id="profilePhoto" src="56087.png" alt="Avula Sureshkumar" crossorigin="anonymous" />
+          <img id="profilePhoto" src="56087.png" alt="Avula Sureshkumar" />
         </div>
       </div>
 
@@ -638,7 +519,7 @@
   <script>
     (function () {
       const FOLDER_NAME = "sureshkumar Avula resume";
-      const DB_NAME = "ResumePrintFolderDB_v2";
+      const DB_NAME = "ResumePrintFolderDB_v3";
       const STORE_NAME = "handles";
 
       function showToast(msg) {
@@ -649,6 +530,34 @@
         clearTimeout(t._timer);
         t._timer = setTimeout(function () { t.classList.remove("show"); }, 4200);
       }
+
+      function getFallbackPortraitDataURL() {
+        const canvas = document.createElement("canvas");
+        canvas.width = 240;
+        canvas.height = 280;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#1e3a8a";
+        ctx.fillRect(0, 0, 240, 280);
+        ctx.fillStyle = "#d99b72";
+        ctx.beginPath();
+        ctx.arc(120, 96, 44, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#1e293b";
+        ctx.beginPath();
+        ctx.arc(120, 250, 86, Math.PI, 0);
+        ctx.fill();
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "bold 16px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText("SURESHKUMAR", 120, 260);
+        return canvas.toDataURL("image/jpeg", 0.92);
+      }
+
+      const imgEl = document.getElementById("profilePhoto");
+      imgEl.onerror = function () {
+        imgEl.onerror = null;
+        imgEl.src = getFallbackPortraitDataURL();
+      };
 
       function getFormattedFilenames() {
         const now = new Date();
@@ -714,6 +623,291 @@
         return await baseHandle.getDirectoryHandle(FOLDER_NAME, { create: true });
       }
 
+      async function getPhotoJpegDataUrl(isBlackAndWhite) {
+        return new Promise(function (resolve) {
+          const tempImg = new Image();
+          tempImg.crossOrigin = "anonymous";
+          tempImg.onload = function () {
+            try {
+              const c = document.createElement("canvas");
+              c.width = 240;
+              c.height = 280;
+              const ctx = c.getContext("2d");
+              if (isBlackAndWhite) ctx.filter = "grayscale(100%) contrast(115%)";
+              ctx.drawImage(tempImg, 0, 0, c.width, c.height);
+              resolve(c.toDataURL("image/jpeg", 0.94));
+            } catch (err) {
+              resolve(getFallbackPortraitDataURL());
+            }
+          };
+          tempImg.onerror = function () {
+            resolve(getFallbackPortraitDataURL());
+          };
+          tempImg.src = imgEl.src;
+        });
+      }
+
+      function hexToRgb(hex) {
+        const clean = (hex || "#0f3d6e").replace("#", "").trim();
+        if (clean.length !== 6) return [15, 61, 110];
+        return [
+          parseInt(clean.substring(0, 2), 16),
+          parseInt(clean.substring(2, 4), 16),
+          parseInt(clean.substring(4, 6), 16)
+        ];
+      }
+
+      function cleanText(el) {
+        return (el ? el.innerText : "").replace(/\s+/g, " ").trim();
+      }
+
+      // 100% Crisp Native Vector PDF Generator (Zero Text Overlap, Auto Multi-Page Support)
+      async function buildVectorPdfBlob(isBlackAndWhite) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+
+        const pageW = 210;
+        const pageH = 297;
+        const margin = 13;
+        const contentW = pageW - margin * 2;
+        const bottomLimit = pageH - 18;
+        let y = margin;
+
+        const cssPrimary = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim();
+        const primaryRgb = isBlackAndWhite ? [25, 25, 25] : hexToRgb(cssPrimary);
+        const accentRgb = isBlackAndWhite ? [60, 60, 60] : [180, 83, 9];
+        const softBgRgb = isBlackAndWhite ? [244, 244, 244] : [244, 248, 253];
+        const badgeBgRgb = isBlackAndWhite ? [232, 232, 232] : [224, 242, 254];
+        const textRgb = [17, 24, 39];
+        const mutedRgb = [55, 65, 81];
+
+        function drawPageBorderAndFooter() {
+          doc.setDrawColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
+          doc.setLineWidth(0.6);
+          doc.rect(8, 8, pageW - 16, pageH - 16);
+
+          doc.setDrawColor(203, 213, 225);
+          doc.setLineWidth(0.3);
+          doc.line(margin, pageH - 14, pageW - margin, pageH - 14);
+
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(8.5);
+          doc.setTextColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
+          doc.text("copyright @ Sureshkumar Avula", margin, pageH - 10);
+          doc.text("Avula Sureshkumar  |  +91 9381998230  |  digisuresh1@gmail.com", pageW - margin, pageH - 10, { align: "right" });
+        }
+
+        function ensureSpace(neededMm) {
+          if (y + neededMm > bottomLimit) {
+            drawPageBorderAndFooter();
+            doc.addPage();
+            y = margin + 2;
+          }
+        }
+
+        function drawSectionHeader(title) {
+          ensureSpace(14);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(11);
+          doc.setTextColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
+          doc.text(title.toUpperCase(), margin, y);
+          y += 2;
+          doc.setDrawColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
+          doc.setLineWidth(0.55);
+          doc.line(margin, y, pageW - margin, y);
+          y += 5.5;
+        }
+
+        // 1. Header Banner Box
+        const headerH = 42;
+        doc.setFillColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
+        doc.roundedRect(margin, y, contentW, headerH, 2.5, 2.5, "F");
+
+        const photoData = await getPhotoJpegDataUrl(isBlackAndWhite);
+        const photoW = 27;
+        const photoH = 32;
+        const photoX = pageW - margin - photoW - 4;
+        const photoY = y + 5;
+        doc.setFillColor(255, 255, 255);
+        doc.rect(photoX - 0.8, photoY - 0.8, photoW + 1.6, photoH + 1.6, "F");
+        doc.addImage(photoData, "JPEG", photoX, photoY, photoW, photoH);
+
+        const headerTextW = contentW - photoW - 14;
+        let hy = y + 8;
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(16.5);
+        doc.setTextColor(255, 255, 255);
+        doc.text(cleanText(document.getElementById("rName")), margin + 5, hy);
+        hy += 5.5;
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.2);
+        if (isBlackAndWhite) {
+          doc.setTextColor(235, 235, 235);
+        } else {
+          doc.setTextColor(253, 230, 138);
+        }
+        const roleLines = doc.splitTextToSize(cleanText(document.getElementById("rRole")), headerTextW);
+        doc.text(roleLines, margin + 5, hy);
+        hy += roleLines.length * 4.2 + 1.5;
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.3);
+        doc.setTextColor(255, 255, 255);
+        const contactLines = doc.splitTextToSize(cleanText(document.getElementById("rContact")), headerTextW);
+        doc.text(contactLines, margin + 5, hy);
+        hy += contactLines.length * 3.8 + 1.5;
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(8.2);
+        doc.setTextColor(241, 245, 249);
+        const metaLines = doc.splitTextToSize(cleanText(document.getElementById("rMeta")), headerTextW);
+        doc.text(metaLines, margin + 5, hy);
+
+        y += headerH + 7;
+
+        // 2. Professional Summary
+        drawSectionHeader("Professional Summary");
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9.6);
+        doc.setTextColor(textRgb[0], textRgb[1], textRgb[2]);
+        const summaryLines = doc.splitTextToSize(cleanText(document.getElementById("rSummary")), contentW);
+        ensureSpace(summaryLines.length * 4.5 + 4);
+        doc.text(summaryLines, margin, y);
+        y += summaryLines.length * 4.5 + 5;
+
+        // 3. Core Competencies & Technical Skills
+        drawSectionHeader("Core Competencies & Technical Skills");
+        const skillEls = document.querySelectorAll("#rSkills .skill-pill");
+        let sx = margin;
+        const pillH = 6.2;
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(8.4);
+
+        skillEls.forEach(function (pill) {
+          const label = cleanText(pill);
+          const pillW = doc.getTextWidth(label) + 6;
+          if (sx + pillW > pageW - margin) {
+            sx = margin;
+            y += pillH + 2.2;
+          }
+          ensureSpace(pillH + 3);
+          doc.setFillColor(badgeBgRgb[0], badgeBgRgb[1], badgeBgRgb[2]);
+          doc.roundedRect(sx, y - 4.3, pillW, pillH, 2.5, 2.5, "F");
+          doc.setTextColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
+          doc.text(label, sx + 3, y);
+          sx += pillW + 2.5;
+        });
+        y += pillH + 4;
+
+        // 4. Professional Experience
+        drawSectionHeader("Professional Experience");
+        const expCards = document.querySelectorAll("#rExperience .entry-card");
+        expCards.forEach(function (card) {
+          const title = cleanText(card.querySelector(".entry-title"));
+          const org = cleanText(card.querySelector(".entry-org"));
+          const period = cleanText(card.querySelector(".entry-period"));
+          const bullets = Array.from(card.querySelectorAll("li")).map(cleanText);
+
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(9.8);
+          const titleLines = doc.splitTextToSize(title + " " + org, contentW - 28);
+
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(9.1);
+          let bulletTotalLines = 0;
+          const wrappedBullets = bullets.map(function (b) {
+            const lines = doc.splitTextToSize("•  " + b, contentW - 8);
+            bulletTotalLines += lines.length;
+            return lines;
+          });
+
+          const cardH = titleLines.length * 4.5 + bulletTotalLines * 4.2 + 7;
+          ensureSpace(cardH + 3);
+
+          doc.setFillColor(softBgRgb[0], softBgRgb[1], softBgRgb[2]);
+          doc.rect(margin, y - 3.5, contentW, cardH, "F");
+          doc.setFillColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
+          doc.rect(margin, y - 3.5, 1.3, cardH, "F");
+
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(9.6);
+          doc.setTextColor(textRgb[0], textRgb[1], textRgb[2]);
+          doc.text(titleLines, margin + 4, y + 0.5);
+
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(8.5);
+          doc.setTextColor(accentRgb[0], accentRgb[1], accentRgb[2]);
+          doc.text(period, pageW - margin - 3, y + 0.5, { align: "right" });
+
+          let by = y + titleLines.length * 4.5 + 1.5;
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(9.1);
+          doc.setTextColor(mutedRgb[0], mutedRgb[1], mutedRgb[2]);
+          wrappedBullets.forEach(function (bLines) {
+            doc.text(bLines, margin + 5, by);
+            by += bLines.length * 4.2 + 0.8;
+          });
+
+          y += cardH + 3;
+        });
+
+        // 5. Academic Qualifications Table
+        drawSectionHeader("Academic Qualifications (All English Medium)");
+        const colWidths = [34, 82, 20, 26, 22];
+        const headers = ["Qualification", "Institution & Board / University", "Medium", "Year", "Score"];
+
+        ensureSpace(12);
+        doc.setFillColor(primaryRgb[0], primaryRgb[1], primaryRgb[2]);
+        doc.rect(margin, y - 4, contentW, 7.5, "F");
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(8.8);
+        doc.setTextColor(255, 255, 255);
+
+        let tx = margin + 2;
+        headers.forEach(function (h, i) {
+          doc.text(h, tx, y + 1);
+          tx += colWidths[i];
+        });
+        y += 6.5;
+
+        const rows = document.querySelectorAll("#rEducation tbody tr");
+        rows.forEach(function (tr, rIdx) {
+          const cells = Array.from(tr.querySelectorAll("td")).map(cleanText);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(8.8);
+
+          const wrappedCells = cells.map(function (cText, cIdx) {
+            return doc.splitTextToSize(cText, colWidths[cIdx] - 3);
+          });
+          const maxLines = Math.max.apply(null, wrappedCells.map(function (w) { return w.length; }));
+          const rowH = maxLines * 4.2 + 3.5;
+
+          ensureSpace(rowH + 1);
+          if (rIdx % 2 === 1) {
+            doc.setFillColor(softBgRgb[0], softBgRgb[1], softBgRgb[2]);
+            doc.rect(margin, y - 3, contentW, rowH, "F");
+          }
+
+          let cx = margin + 2;
+          wrappedCells.forEach(function (lines, cIdx) {
+            doc.setFont("helvetica", (cIdx === 0 || cIdx === 4) ? "bold" : "normal");
+            doc.setTextColor(textRgb[0], textRgb[1], textRgb[2]);
+            doc.text(lines, cx, y + 0.8);
+            cx += colWidths[cIdx];
+          });
+
+          doc.setDrawColor(203, 213, 225);
+          doc.setLineWidth(0.25);
+          doc.line(margin, y + rowH - 3, pageW - margin, y + rowH - 3);
+          y += rowH;
+        });
+
+        drawPageBorderAndFooter();
+        return doc.output("blob");
+      }
+
       async function loadSyncedDataIfAvailable() {
         try {
           const res = await fetch("resume-data.json?t=" + Date.now());
@@ -722,8 +916,6 @@
           if (data.primary) document.documentElement.style.setProperty("--primary", data.primary);
           if (data.primaryLight) document.documentElement.style.setProperty("--primary-light", data.primaryLight);
           if (data.accent) document.documentElement.style.setProperty("--accent", data.accent);
-          if (data.fontBody) document.documentElement.style.setProperty("--font-body", data.fontBody);
-          if (data.fontHeading) document.documentElement.style.setProperty("--font-heading", data.fontHeading);
           if (data.name) document.getElementById("rName").innerHTML = data.name;
           if (data.role) document.getElementById("rRole").innerHTML = data.role;
           if (data.contact) document.getElementById("rContact").innerHTML = data.contact;
@@ -736,91 +928,19 @@
         } catch (e) {}
       }
 
-      // Render crisp, non-overlapping A4 PDF using html2canvas + jsPDF
-      async function buildCleanA4PdfBlob(sheetEl) {
-        if (document.fonts && document.fonts.ready) {
-          await document.fonts.ready;
-        }
-
-        const imgEl = document.getElementById("profilePhoto");
-        if (imgEl && !imgEl.complete) {
-          await new Promise(function (resolve) {
-            imgEl.onload = resolve;
-            imgEl.onerror = resolve;
-          });
-        }
-
-        const renderWidth = 794;
-        const canvas = await html2canvas(sheetEl, {
-          scale: 2,
-          useCORS: true,
-          allowTaint: false,
-          backgroundColor: "#ffffff",
-          width: renderWidth,
-          windowWidth: renderWidth,
-          onclone: function (clonedDoc) {
-            const clonedSheet = clonedDoc.getElementById("resumeSheet");
-            if (clonedSheet) {
-              clonedSheet.style.width = renderWidth + "px";
-              clonedSheet.style.maxWidth = renderWidth + "px";
-              clonedSheet.style.boxShadow = "none";
-            }
-            const clonedBar = clonedDoc.querySelector(".print-bar");
-            if (clonedBar) clonedBar.style.display = "none";
-          }
-        });
-
-        const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({
-          orientation: "portrait",
-          unit: "mm",
-          format: "a4",
-          compress: true
-        });
-
-        const pageWidthMm = 210;
-        const pageHeightMm = 297;
-        const marginMm = 6;
-        const usableWidthMm = pageWidthMm - marginMm * 2;
-        const usableHeightMm = pageHeightMm - marginMm * 2;
-
-        const imgData = canvas.toDataURL("image/jpeg", 0.96);
-        const naturalHeightMm = (canvas.height * usableWidthMm) / canvas.width;
-
-        if (naturalHeightMm <= usableHeightMm) {
-          pdf.addImage(imgData, "JPEG", marginMm, marginMm, usableWidthMm, naturalHeightMm);
-        } else {
-          // Scale cleanly to fit 1 single A4 page without cutting text
-          const fitScale = usableHeightMm / naturalHeightMm;
-          const scaledWidthMm = usableWidthMm * fitScale;
-          const offsetX = marginMm + (usableWidthMm - scaledWidthMm) / 2;
-          pdf.addImage(imgData, "JPEG", offsetX, marginMm, scaledWidthMm, usableHeightMm);
-        }
-
-        return pdf.output("blob");
-      }
-
       async function exportPDF(isBlackAndWhite) {
-        const sheet = document.getElementById("resumeSheet");
         const names = getFormattedFilenames();
 
-        if (isBlackAndWhite) {
-          sheet.classList.add("bw-mode");
-        } else {
-          sheet.classList.remove("bw-mode");
-        }
-
-        if (typeof html2canvas === "undefined" || !window.jspdf) {
+        if (!window.jspdf) {
           document.title = names.safeFileName.replace(".pdf", "");
           window.print();
-          sheet.classList.remove("bw-mode");
           return;
         }
 
-        showToast("Creating clean PDF: " + names.displayStampName);
+        showToast("Generating crisp " + (isBlackAndWhite ? "Black & White" : "Color") + " PDF...");
 
         try {
-          const pdfBlob = await buildCleanA4PdfBlob(sheet);
+          const pdfBlob = await buildVectorPdfBlob(isBlackAndWhite);
           const targetDir = await resolveTargetSubfolder();
 
           if (targetDir) {
@@ -839,13 +959,11 @@
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 1500);
-          showToast("Downloaded: " + names.safeFileName + " (Check Downloads)");
+          setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 2000);
+          showToast("Downloaded: " + names.safeFileName);
         } catch (err) {
           document.title = names.safeFileName.replace(".pdf", "");
           window.print();
-        } finally {
-          sheet.classList.remove("bw-mode");
         }
       }
 
