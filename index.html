@@ -396,7 +396,7 @@
     <div class="folder-anim">📁</div>
     <h3 style="margin:6px 0;color:#38bdf8;" id="modalHeading">Creating Folder &amp; Naming PDF...</h3>
     <div style="font-size:12px;color:#cbd5e1;">Folder: <strong>sureshkumar Avula resume</strong></div>
-    <div class="name-chip" id="modalFileName">Sureshkumar_Avula_06122026:04:33:00.pdf</div>
+    <div class="name-chip" id="modalFileName">Sureshkumar_Avula_06122026:04:42:00.pdf</div>
     <div style="font-size:11.5px;color:#94a3b8;" id="modalSubText">Preparing bordered A4 PDF...</div>
   </div>
 </div>
@@ -458,6 +458,114 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
         <text x="120" y="265" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0f172a" text-anchor="middle">SURESHKUMAR AVULA</text>
       </svg>`
     )));
+
+  const FALLBACK_SECTIONS = [
+    {
+      id: "s_summary",
+      symbol: "🎯",
+      title: "Professional Summary",
+      scale: 1,
+      rotateDeg: 0,
+      padPx: 6,
+      body:
+        "Educator, IT Coordinator, Software Developer/QA Tester, and Automation Builder with 6+ years of IT industry progression up to Team Lead.\n" +
+        "Enterprise IT experience across SQL database maintenance for Trust Bank, Java & Selenium automation/testing for Google Pixel Watch and National Australia Bank (NAB), Visa Cards payment workflows, and enterprise work for Surya Deco Products.\n" +
+        "School leadership across CBSE Artificial Intelligence (Subject Code 417), NCERT & IIT Foundation Mathematics (Classes 6–10), AI/IT lab operations, and automated school web tools."
+    },
+    {
+      id: "s_exp",
+      symbol: "💼",
+      title: "Professional Experience",
+      scale: 1,
+      rotateDeg: 0,
+      padPx: 6,
+      body:
+        "AI In-Charge, Faculty, Admin, Lab In-Charge & IT Coordinator | ABC CBSE English Medium High School, Piduguralla (2025 – 2027)\n" +
+        "• Teach Artificial Intelligence (CBSE Code 417) and NCERT & IIT Foundation Mathematics for Classes 6–10.\n" +
+        "• Manage school IT systems, smart boards, printers, digital assessments, timetables, and automated progress card generation.\n" +
+        "IT Consultant / Lead | Trigent Software, Bangalore (2023 – 2025)\n" +
+        "• Worked on Visa Cards payment workflows and enterprise deliverables for Surya Deco Products.\n" +
+        "Developer & QA Tester (Team Lead) | Virtusa India Pvt. Ltd., Hyderabad (2022 – 2023)\n" +
+        "• Built and executed Java & Selenium automation and testing across Google Pixel Watch initiatives and National Australia Bank (NAB).\n" +
+        "SQL Database Specialist | Manvision Technologies, Hyderabad — Location: Bangalore (2021 – 2022)\n" +
+        "• Handled SQL database maintenance, query optimization, data integrity checks, and backend support for Trust Bank.\n" +
+        "Software / IT Executive | Infocomm IT Services, Bangalore (2019 – 2021)\n" +
+        "• Supported enterprise IT operations, application testing, and technical documentation.\n" +
+        "English Faculty & Academic/Computer Support | Bhashyam Educational Institutions (2016 – 2019)\n" +
+        "• Delivered English teaching and assisted computer faculty and academic/administrative operations."
+    },
+    {
+      id: "s_skills",
+      symbol: "⚙️",
+      title: "Technical Skills & Certifications",
+      scale: 1,
+      rotateDeg: 0,
+      padPx: 6,
+      body:
+        "• Programming & Automation: Java, Selenium WebDriver, Python (pandas, openpyxl, python-docx, PyMuPDF, Selenium), HTML5, CSS3, JavaScript, Flutter\n" +
+        "• Databases & Scripting: SQL (Database Maintenance, Queries & Validation), Firebase Realtime DB/Firestore, Excel VBA Macros, Google Apps Script, GitHub Pages\n" +
+        "• Domain & Teaching: Banking & Payments (Trust Bank, NAB Bank of Australia, Visa Cards), Google Pixel Watch QA/Dev, CBSE AI (417), NCERT/IIT Foundation Math (Classes 6–10), Filmora, CapCut, Smart Boards\n" +
+        "• Certifications & Training: Generative AI Certification (IIT Patna), Continuous Professional Development (CPD) on AI & Cybersecurity (S Chand Publishing), Professional Communication & VBA Automation"
+    },
+    {
+      id: "s_projects",
+      symbol: "🚀",
+      title: "Projects, Flash Cards & Initiatives",
+      scale: 1,
+      rotateDeg: 0,
+      padPx: 6,
+      body:
+        "• Google Pixel Watch & National Australia Bank (NAB) — Virtusa: Developed and maintained Java + Selenium automated test suites and validated UI/API flows.\n" +
+        "• Visa Cards & Surya Deco Products — Trigent Software: Validated Visa card transaction workflows and enterprise deliverables for Surya Deco Products.\n" +
+        "• Trust Bank SQL DB — Manvision Technologies: Performed SQL database maintenance, table/data checks, and query reliability support.\n" +
+        "• AS ACADEMIAFLOW 360: Automated school master timetable generator and conflict-resolution web app for Classes 6–10.\n" +
+        "• School Flash Cards (GitHub Pages + JSON DB): Landscape A4 flash-card studio for opposite words, 'a/an' phonics, and 1–10 number stars with 50 outline pictures, 52 hollow/banner fonts, drag/resize/rotate controls, multi-pic upload, and database sync.\n" +
+        "• ABC CBSE School Diary, Class 10 AI (417) Portal, Progress Card Pipeline & Photo Studio: GitHub Pages + Firebase school diary (BV1–BV3 & Classes 1–10 with PDF/JPEG export), 60-question timed AI assessment portal, Python + VBA batch progress report generator, and 3D tilt photo border studio.\n" +
+        "• Bright Builders & Auracogency Media: Co-founded Bright Builders (online competitive exam prep for RRB & APPSC) and initiated Auracogency Media (digital marketing, branding, web design & brand strategy)."
+    },
+    {
+      id: "s_edu",
+      symbol: "🎓",
+      title: "Education",
+      scale: 1,
+      rotateDeg: 0,
+      padPx: 6,
+      body:
+        "• B.Tech (JNTUK) — Eswar College of Engineering, Kesanupalli, Narsaraopeta (2012 – 2016) | 79.3%\n" +
+        "• Intermediate — Vidhyardhi Junior College, Kondamodu (2010 – 2012) | 80.3%\n" +
+        "• Secondary School (Class 10, English Medium) — Vidhyardhi Global School, Piduguralla (Classes 6–10, 2004 – 2010) | 84%\n" +
+        "• Primary Schooling — Vikas Public School, Piduguralla (2001 – 2004)"
+    },
+    {
+      id: "s_links",
+      symbol: "🌐",
+      title: "Social Media, Mobile Apps & Web Links",
+      scale: 1,
+      rotateDeg: 0,
+      padPx: 6,
+      body:
+        "• LinkedIn: https://www.linkedin.com/in/sureshkumar-avula\n" +
+        "• X (Twitter): https://x.com/sureshkumar_avula\n" +
+        "• Facebook: https://www.facebook.com/sureshkumar.avula\n" +
+        "• Instagram: https://www.instagram.com/sureshkumar.avula\n" +
+        "• GitHub & Portals: https://github.com/digisuresh1-wq · https://digisuresh1-wq.github.io/sureshkumar-Resume/ · https://digisuresh1-wq.github.io/resume_print/ · https://digisuresh1-wq.github.io/School-flash-cards-db/\n" +
+        "• Mobile & Desktop Apps Used: WhatsApp · YouTube · Google Drive / Docs / Sheets / Forms · Firebase Console · Strava · Upstox · VS Code · Wondershare Filmora · CapCut · AI Studio"
+    },
+    {
+      id: "s_personal",
+      symbol: "🪪",
+      title: "Personal Details",
+      scale: 1,
+      rotateDeg: 0,
+      padPx: 6,
+      body:
+        "• Full Name: Avula Sureshkumar\n" +
+        "• Date of Birth: 27-07-1994\n" +
+        "• Father's Name: Avula Yedukondalu\n" +
+        "• Location: Piduguralla, Palnadu District, Andhra Pradesh, India\n" +
+        "• Languages Known: English, Telugu"
+    }
+  ];
 
   const THEMES = [
     { accent: "#1d4ed8", soft: "#eff6ff", paper: "#ffffff", font: '"Segoe UI", Arial, sans-serif' },
@@ -528,33 +636,35 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
   }
 
   function applyLiveResume(data) {
-    if (!data) {
-      enforceMandatoryPhoto(MANDATORY_DEFAULT_PHOTO);
-      return;
-    }
+    const safeData = data && typeof data === "object" ? data : {};
+    const t = THEMES[safeData.themeIdx] || THEMES[0];
 
-    const t = THEMES[data.themeIdx] || THEMES[0];
-    document.documentElement.style.setProperty("--accent", data.accent || t.accent);
+    document.documentElement.style.setProperty("--accent", safeData.accent || t.accent);
     document.documentElement.style.setProperty("--soft", t.soft);
     document.documentElement.style.setProperty("--paper", t.paper);
-    document.documentElement.style.setProperty("--ink", data.ink || "#0f172a");
-    document.documentElement.style.setProperty("--font", data.font || t.font);
-    document.documentElement.style.setProperty("--page-pad", data.marginPad || "9mm 11mm");
-    document.documentElement.style.setProperty("--page-scale", String(data.pageScale || 1));
-    document.documentElement.style.setProperty("--text-3d", TEXT_3D_STYLES[data.text3dIdx] || "none");
+    document.documentElement.style.setProperty("--ink", safeData.ink || "#0f172a");
+    document.documentElement.style.setProperty("--font", safeData.font || t.font);
+    document.documentElement.style.setProperty("--page-pad", safeData.marginPad || "9mm 11mm");
+    document.documentElement.style.setProperty("--page-scale", String(safeData.pageScale || 1));
+    document.documentElement.style.setProperty("--text-3d", TEXT_3D_STYLES[safeData.text3dIdx] || "none");
 
-    enforceMandatoryPhoto(data.photo);
+    enforceMandatoryPhoto(safeData.photo);
 
-    if (data.staticFields) {
-      Object.entries(data.staticFields).forEach(([k, val]) => {
+    if (safeData.staticFields) {
+      Object.entries(safeData.staticFields).forEach(([k, val]) => {
         const el = $("f_" + k);
         if (el && val) el.innerHTML = val;
       });
     }
 
+    const sectionsToRender =
+      Array.isArray(safeData.sections) && safeData.sections.length > 0
+        ? safeData.sections
+        : FALLBACK_SECTIONS;
+
     const stack = $("sectionsStack");
     stack.innerHTML = "";
-    (data.sections || []).forEach(sec => {
+    sectionsToRender.forEach(sec => {
       const card = document.createElement("section");
       card.className = "sec-block";
 
@@ -573,7 +683,9 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
       stack.appendChild(card);
     });
 
-    $("syncStatus").textContent = data.savedAt ? `Photo Mandatory · Synced: ${data.savedAt}` : "Photo Mandatory · Live";
+    $("syncStatus").textContent = safeData.savedAt
+      ? `Photo Mandatory · Synced: ${safeData.savedAt}`
+      : "Photo Mandatory · Live Sync";
   }
 
   async function loadLatestData() {
@@ -588,7 +700,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
         const res = await fetch(FIREBASE_DB_URL + ".json?t=" + Date.now());
         if (res.ok) {
           const cloud = await res.json();
-          if (cloud && Array.isArray(cloud.sections)) data = cloud;
+          if (cloud && typeof cloud === "object") data = cloud;
         }
       } catch (e) {}
     }
@@ -674,8 +786,9 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
   });
 
   enforceMandatoryPhoto(MANDATORY_DEFAULT_PHOTO);
+  applyLiveResume(null);
   loadLatestData();
-  setInterval(loadLatestData, 8000);
+  setInterval(loadLatestData, 6000);
 </script>
 </body>
 </html>
