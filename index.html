@@ -1,846 +1,575 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#0f172a" />
-<title>Sureshkumar Avula | Executive Resume (2 A4)</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<style>
-  :root {
-    --accent: #1e3a8a;
-    --soft: #f1f5f9;
-    --ink: #0f172a;
-    --muted: #334155;
-    --paper: #ffffff;
-    --line: #cbd5e1;
-    --font: "Segoe UI", Roboto, Arial, sans-serif;
-    --radius: 8px;
-    --page-pad: 8mm 10mm;
-    --page-scale: 1;
-    --text-3d: none;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sureshkumar Avula — ATS Resume Studio</title>
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --panel-bg: #111827;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --paper-bg: #ffffff;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --border-soft: #cbd5e1;
+    }
 
-  * {
-    box-sizing: border-box;
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  body {
-    margin: 0;
-    font-family: var(--font);
-    background: #0f172a;
-    color: #f8fafc;
-    min-height: 100vh;
-  }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top, #131c31 0%, var(--bg-dark) 70%);
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 20px;
+    }
 
-  .print-bar {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(15, 23, 42, 0.96);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid #334155;
-    padding: 10px 14px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    justify-content: center;
-  }
+    .studio-wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
 
-  .btn-print {
-    border: none;
-    border-radius: 8px;
-    padding: 9px 16px;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    letter-spacing: 0.3px;
-  }
+    .controls-panel {
+      background: linear-gradient(160deg, rgba(17, 24, 39, 0.96), rgba(9, 13, 24, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      position: sticky;
+      top: 20px;
+    }
 
-  .btn-color {
-    background: #2563eb;
-    color: #ffffff;
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
-  }
+    .studio-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #38bdf8, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
 
-  .btn-bw {
-    background: #f8fafc;
-    color: #0f172a;
-    border: 1px solid #94a3b8;
-  }
+    .studio-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
 
-  .status-pill {
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: #1e293b;
-    color: #7dd3fc;
-    border: 1px solid #334155;
-  }
+    .field-group {
+      margin-bottom: 12px;
+    }
 
-  .a4-stage {
-    padding: 18px 10px 48px;
-    display: flex;
-    justify-content: center;
-  }
+    .field-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
 
-  /* Desktop A4 Executive Sheet Width */
-  .a4-card {
-    width: 794px;
-    max-width: 100%;
-    background: var(--paper);
-    color: var(--ink);
-    border-radius: var(--radius);
-    border: 2px solid var(--accent);
-    padding: 18px 22px;
-    font-size: calc(12.2px * var(--page-scale));
-    line-height: 1.42;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-  }
+    .field-group input,
+    .field-group textarea,
+    .field-group select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid #334155;
+      background: #0b1120;
+      color: #f8fafc;
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
 
-  .sheet-header {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    padding: 11px 14px;
-    margin-bottom: 10px;
-    border: 1.5px solid var(--accent);
-    border-radius: 8px;
-    background: var(--soft);
-  }
+    .field-group textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
 
-  .header-copy {
-    flex: 1;
-    min-width: 0;
-    text-align: left;
-  }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
 
-  .res-name {
-    margin: 0 0 3px;
-    font-size: calc(24px * var(--page-scale));
-    font-weight: 800;
-    color: var(--accent);
-    line-height: 1.12;
-  }
+    .btn-full {
+      grid-column: 1 / -1;
+    }
 
-  .res-role {
-    font-size: calc(12.2px * var(--page-scale));
-    font-weight: 700;
-    margin-bottom: 4px;
-    color: var(--ink);
-  }
+    button {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
 
-  .res-contact {
-    font-size: calc(11px * var(--page-scale));
-    color: var(--muted);
-    line-height: 1.42;
-    white-space: pre-line;
-  }
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
 
-  .photo-box {
-    width: 96px;
-    height: 112px;
-    flex: 0 0 96px;
-    border-radius: 7px;
-    border: 2px solid var(--accent);
-    background: #ffffff;
-    overflow: hidden;
-    display: block !important;
-    visibility: visible !important;
-  }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #070b14;
+    }
 
-  .photo-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block !important;
-    visibility: visible !important;
-  }
+    .btn-secondary {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+    }
 
-  .sec-block {
-    margin-top: 9px;
-    padding: 9px 12px;
-    border-radius: 7px;
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--accent);
-    background: #ffffff;
-  }
+    .btn-bw {
+      background: #f8fafc;
+      color: #0f172a;
+    }
 
-  .sec-top {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    border-bottom: 1px solid #e2e8f0;
-    padding-bottom: 4px;
-    margin-bottom: 6px;
-  }
+    /* Resume Sheet */
+    .resume-sheet {
+      background: var(--paper-bg);
+      color: var(--text-dark);
+      border-radius: 12px;
+      padding: 34px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border: 3px solid #1e3a8a;
+    }
 
-  .sec-symbol {
-    font-size: 13px;
-  }
+    .resume-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #1e3a8a;
+      margin-bottom: 20px;
+    }
 
-  .sec-heading {
-    margin: 0;
-    font-size: calc(12.5px * var(--page-scale));
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--accent);
-  }
+    .resume-name {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
+    }
 
-  .sec-body {
-    padding: 1px 2px;
-  }
+    .resume-role {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #1d4ed8;
+      margin-top: 4px;
+    }
 
-  .line-row {
-    display: block;
-    margin-bottom: 3px;
-    font-size: calc(11.6px * var(--page-scale));
-    line-height: 1.4;
-    color: var(--ink);
-  }
+    .resume-contact {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
 
-  .line-row:last-child {
-    margin-bottom: 0;
-  }
+    .photo-box {
+      width: 118px;
+      height: 142px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid #1e3a8a;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-  .signature-zone {
-    margin-top: 10px;
-    padding: 9px 12px;
-    border: 1px solid var(--line);
-    border-radius: 7px;
-    background: #f8fafc;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 14px;
-  }
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-  .sig-box {
-    text-align: right;
-  }
+    .section {
+      margin-bottom: 18px;
+    }
 
-  .sig-script {
-    font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive;
-    font-size: 22px;
-    color: var(--accent);
-    line-height: 1.05;
-  }
+    .section-title {
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #1e3a8a;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
 
-  .sig-line {
-    border-top: 1.5px solid var(--ink);
-    padding-top: 3px;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--ink);
-    min-width: 175px;
-  }
+    .section-body {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #1e293b;
+      white-space: pre-line;
+    }
 
-  .sheet-footer {
-    margin-top: 8px;
-    padding-top: 6px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 10.5px;
-    color: var(--muted);
-  }
+    .footer-meta {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px dashed #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 0.85rem;
+      color: #334155;
+    }
 
-  .brand-mark {
-    font-weight: 800;
-    color: var(--ink);
-  }
+    .sig-line {
+      font-family: "Brush Script MT", cursive;
+      font-size: 1.35rem;
+      color: #0f172a;
+    }
 
-  .folder-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: rgba(2, 6, 23, 0.82);
-    backdrop-filter: blur(8px);
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
+    .copyright-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 18px;
+    }
 
-  .folder-modal.open {
-    display: flex;
-  }
+    /* Black & White Print Mode */
+    body.bw-mode .resume-sheet {
+      filter: grayscale(100%) contrast(1.08);
+      border-color: #000000;
+    }
 
-  .folder-card {
-    width: min(440px, 100%);
-    background: #0f172a;
-    border: 2px solid #38bdf8;
-    border-radius: 14px;
-    padding: 22px 18px;
-    text-align: center;
-    box-shadow: 0 0 36px rgba(56, 189, 248, 0.45);
-  }
+    body.bw-mode .resume-header,
+    body.bw-mode .photo-box {
+      border-color: #000000;
+    }
 
-  .folder-anim {
-    font-size: 46px;
-    display: inline-block;
-    animation: folderBounce 0.8s ease-in-out infinite alternate;
-  }
+    body.bw-mode .resume-role,
+    body.bw-mode .section-title {
+      color: #000000;
+    }
 
-  @keyframes folderBounce {
-    from { transform: translateY(0) scale(0.95); }
-    to { transform: translateY(-8px) scale(1.08); }
-  }
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .controls-panel {
+        display: none !important;
+      }
+      .studio-wrapper {
+        display: block !important;
+        max-width: 100% !important;
+      }
+      .resume-sheet {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 20px !important;
+      }
+    }
 
-  .name-chip {
-    margin: 10px 0;
-    padding: 8px 10px;
-    background: #020617;
-    border: 1px dashed #38bdf8;
-    border-radius: 8px;
-    font-family: "Courier New", monospace;
-    font-size: 12.5px;
-    color: #7dd3fc;
-    word-break: break-all;
-  }
-
-  body.bw-active,
-  body.bw-active .a4-card,
-  body.bw-active .a4-card * {
-    filter: grayscale(100%) contrast(1.06) !important;
-  }
-
-  body.bw-active .a4-card {
-    --accent: #000000 !important;
-    --soft: #f4f4f5 !important;
-    --ink: #000000 !important;
-    --muted: #1e293b !important;
-    --line: #334155 !important;
-    background: #ffffff !important;
-    color: #000000 !important;
-  }
-</style>
+    @media (max-width: 920px) {
+      .studio-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .controls-panel {
+        position: static;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="studio-wrapper">
+    <aside class="controls-panel">
+      <div class="studio-title">Sureshkumar Avula</div>
+      <div class="studio-sub">ATS Resume Studio • Default Repo Photo Enabled</div>
 
-<div class="print-bar">
-  <button type="button" class="btn-print btn-color" id="btnColorPdf">Colour PDF (2 A4)</button>
-  <button type="button" class="btn-print btn-bw" id="btnBwPdf">B/W PDF (2 A4)</button>
-  <span class="status-pill" id="syncStatus">Sureshkumar Avula</span>
-</div>
+      <div class="field-group">
+        <label for="photoInput">Upload Custom Photo (Optional)</label>
+        <input type="file" id="photoInput" accept="image/*" />
+      </div>
 
-<div class="folder-modal" id="folderModal">
-  <div class="folder-card">
-    <div class="folder-anim">📁</div>
-    <h3 style="margin:6px 0;color:#38bdf8;" id="modalHeading">Preparing Neat 2-Page A4 PDF...</h3>
-    <div style="font-size:12px;color:#cbd5e1;">Folder: <strong>sureshkumar Avula resume</strong></div>
-    <div class="name-chip" id="modalFileName">Sureshkumar_Avula_06122026:07:10:00.pdf</div>
-    <div style="font-size:11.5px;color:#94a3b8;" id="modalSubText">Splitting cleanly by section without cutting text...</div>
+      <div class="field-group">
+        <label for="nameInput">Full Name</label>
+        <input type="text" id="nameInput" value="Sureshkumar Avula" />
+      </div>
+
+      <div class="field-group">
+        <label for="roleInput">Role / Headline</label>
+        <input type="text" id="roleInput" value="AI & Mathematics Educator | Web & Automation Developer" />
+      </div>
+
+      <div class="field-group">
+        <label for="contactInput">Contact & Location</label>
+        <input type="text" id="contactInput" value="Piduguralla, Palnadu, Andhra Pradesh | digisuresh1@gmail.com" />
+      </div>
+
+      <div class="field-group">
+        <label for="summaryInput">Professional Summary</label>
+        <textarea id="summaryInput">Educator, IT Coordinator, and full-stack automation builder experienced in CBSE AI (Subject Code 417), Mathematics, Python/Excel automation, and interactive web applications.</textarea>
+      </div>
+
+      <div class="field-group">
+        <label for="experienceInput">Experience & Initiatives</label>
+        <textarea id="experienceInput">• AI & Mathematics Faculty & IT Coordinator — ABC English Medium High School, Piduguralla
+• Co-Founder — Bright Builders (Online Competitive Exam Training, Palnadu)
+• Founder — Auracogency Media (Digital Marketing, Branding & Web Design)</textarea>
+      </div>
+
+      <div class="field-group">
+        <label for="skillsInput">Core Skills</label>
+        <input type="text" id="skillsInput" value="Python, HTML/CSS/JS, Firebase, Excel VBA, Google Apps Script, CBSE AI (417), Mathematics" />
+      </div>
+
+      <div class="field-group">
+        <label for="placeInput">Place</label>
+        <input type="text" id="placeInput" value="Piduguralla" />
+      </div>
+
+      <div class="field-group">
+        <label for="sigInput">Signature Name</label>
+        <input type="text" id="sigInput" value="Sureshkumar Avula" />
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-primary" onclick="printResume(false)">Print / Colour PDF</button>
+        <button type="button" class="btn-bw" onclick="printResume(true)">Print / B&amp;W PDF</button>
+        <button type="button" class="btn-secondary" onclick="resetPhotoToDefault()">Use Default Photo</button>
+        <button type="button" class="btn-secondary" onclick="clearSavedData()">Reset All Fields</button>
+      </div>
+    </aside>
+
+    <main class="resume-sheet" id="resumeSheet">
+      <header class="resume-header">
+        <div>
+          <h1 class="resume-name" id="outName">Sureshkumar Avula</h1>
+          <div class="resume-role" id="outRole">AI &amp; Mathematics Educator | Web &amp; Automation Developer</div>
+          <div class="resume-contact" id="outContact">Piduguralla, Palnadu, Andhra Pradesh | digisuresh1@gmail.com</div>
+        </div>
+        <div class="photo-box">
+          <img
+            id="resumePhoto"
+            src="./file_000000001dcc8211a3b43cf0c66358a3.PNG"
+            alt="Sureshkumar Avula"
+          />
+        </div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">Professional Summary</h2>
+        <p class="section-body" id="outSummary"></p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Experience &amp; Initiatives</h2>
+        <div class="section-body" id="outExperience"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Technical &amp; Academic Skills</h2>
+        <p class="section-body" id="outSkills"></p>
+      </section>
+
+      <footer class="footer-meta">
+        <div>
+          <div><strong>Place:</strong> <span id="outPlace">Piduguralla</span></div>
+          <div><strong>Date:</strong> <span id="outDate"></span></div>
+        </div>
+        <div style="text-align: right;">
+          <div class="sig-line" id="outSig">Sureshkumar Avula</div>
+          <div>Signature</div>
+        </div>
+      </footer>
+
+      <div class="copyright-note">
+        copyright@Sureshkumar Avula • powerd by Sureshkumar Avula
+      </div>
+    </main>
   </div>
-</div>
 
-<main class="a4-stage">
-  <article class="a4-card" id="a4Card">
-    <header class="sheet-header" id="sheetHeader">
-      <div class="header-copy">
-        <h1 class="res-name" id="f_full_name">Sureshkumar Avula</h1>
-        <div class="res-role" id="f_headline">AI In-Charge &amp; Faculty (CBSE 417) | IT Coordinator &amp; Lab In-Charge | Java &amp; Selenium Developer/QA Lead | SQL DB Specialist</div>
-        <div class="res-contact" id="f_contact_info">Piduguralla, Palnadu, Andhra Pradesh, India · DOB: 27-07-1994 · Father: Avula Yedukondalu
-Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: https://www.linkedin.com/in/sureshkumar-avula</div>
-      </div>
-      <div class="photo-box" id="photoBox">
-        <img id="profilePhoto" alt="Sureshkumar Avula" />
-      </div>
-    </header>
+  <script>
+    const DEFAULT_PHOTO = "./file_000000001dcc8211a3b43cf0c66358a3.PNG";
+    const STORAGE_KEY = "resume_print_studio_v1";
 
-    <div id="sectionsStack"></div>
-
-    <div class="signature-zone" id="signatureZone">
-      <div class="res-contact" id="f_decl_text">
-        I hereby declare that all the information furnished above is true and accurate to the best of my knowledge and belief.
-      </div>
-      <div class="sig-box">
-        <div class="sig-script" id="f_sig_script">Avula Sureshkumar</div>
-        <div class="sig-line" id="f_sig_label">Signature — Sureshkumar Avula</div>
-      </div>
-    </div>
-
-    <footer class="sheet-footer" id="sheetFooter">
-      <span class="brand-mark" id="f_copyright_mark">@ Sureshkumar Avula</span>
-      <span id="footerDate">2-Page A4 Executive Resume</span>
-    </footer>
-  </article>
-</main>
-
-<script>
-  const DB_STORAGE_KEY = "sureshkumar_8d_100fx_boxadj_v1";
-  const PHOTO_STORAGE_KEY = "sureshkumar_permanent_photo_v1";
-  const FIREBASE_DB_URL = "https://sureshkumar-reaume-sync-default-rtdb.firebaseio.com/resume_live";
-
-  const MANDATORY_DEFAULT_PHOTO =
-    "data:image/svg+xml;charset=UTF-8," +
-    encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="280" viewBox="0 0 240 280">
-        <rect width="240" height="280" fill="#1e3a8a"/>
-        <circle cx="120" cy="96" r="44" fill="#fde68a"/>
-        <path d="M48 248 C52 184, 188 184, 192 248 Z" fill="#2563eb"/>
-        <circle cx="104" cy="92" r="4.5" fill="#0f172a"/>
-        <circle cx="136" cy="92" r="4.5" fill="#0f172a"/>
-        <path d="M104 112 Q120 124 136 112" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-        <rect x="24" y="250" width="192" height="22" rx="6" fill="#38bdf8"/>
-        <text x="120" y="265" font-family="Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#0f172a" text-anchor="middle">SURESHKUMAR AVULA</text>
-      </svg>`
-    );
-
-  const FALLBACK_SECTIONS = [
-    {
-      id: "s_summary",
-      symbol: "🎯",
-      title: "Professional Summary",
-      scale: 1,
-      rotateDeg: 0,
-      padPx: 5,
-      body:
-        "Educator, IT Coordinator, Software Developer/QA Tester, and Automation Builder with 6+ years of IT industry progression up to Team Lead.\n" +
-        "Enterprise IT experience across SQL database maintenance for Trust Bank, Java & Selenium automation/testing for Google Pixel Watch and National Australia Bank (NAB), Visa Cards payment workflows, and enterprise work for Surya Deco Products.\n" +
-        "School leadership across CBSE Artificial Intelligence (Subject Code 417), NCERT & IIT Foundation Mathematics (Classes 6–10), AI/IT lab operations, and automated school web tools."
-    },
-    {
-      id: "s_exp",
-      symbol: "💼",
-      title: "Professional Experience",
-      scale: 1,
-      rotateDeg: 0,
-      padPx: 5,
-      body:
-        "AI In-Charge, Faculty, Admin, Lab In-Charge & IT Coordinator | ABC CBSE English Medium High School, Piduguralla (2025 – 2027)\n" +
-        "• Teach Artificial Intelligence (CBSE Code 417) and NCERT & IIT Foundation Mathematics for Classes 6–10.\n" +
-        "• Manage school IT systems, smart boards, printers, digital assessments, timetables, and automated progress card generation.\n" +
-        "IT Consultant / Lead | Trigent Software, Bangalore (2023 – 2025)\n" +
-        "• Worked on Visa Cards payment workflows and enterprise deliverables for Surya Deco Products.\n" +
-        "Developer & QA Tester (Team Lead) | Virtusa India Pvt. Ltd., Hyderabad (2022 – 2023)\n" +
-        "• Built and executed Java & Selenium automation and testing across Google Pixel Watch initiatives and National Australia Bank (NAB).\n" +
-        "SQL Database Specialist | Manvision Technologies, Hyderabad — Location: Bangalore (2021 – 2022)\n" +
-        "• Handled SQL database maintenance, query optimization, data integrity checks, and backend support for Trust Bank.\n" +
-        "Software / IT Executive | Infocomm IT Services, Bangalore (2019 – 2021)\n" +
-        "• Supported enterprise IT operations, application testing, and technical documentation.\n" +
-        "English Faculty & Academic/Computer Support | Bhashyam Educational Institutions (2016 – 2019)\n" +
-        "• Delivered English teaching and assisted computer faculty and academic/administrative operations."
-    },
-    {
-      id: "s_skills",
-      symbol: "⚙️",
-      title: "Technical Skills & Certifications",
-      scale: 1,
-      rotateDeg: 0,
-      padPx: 5,
-      body:
-        "• Programming & Automation: Java, Selenium WebDriver, Python (pandas, openpyxl, python-docx, PyMuPDF, Selenium), HTML5, CSS3, JavaScript, Flutter\n" +
-        "• Databases & Scripting: SQL (Database Maintenance, Queries & Validation), Firebase Realtime DB/Firestore, Excel VBA Macros, Google Apps Script, GitHub Pages\n" +
-        "• Domain & Teaching: Banking & Payments (Trust Bank, NAB Bank of Australia, Visa Cards), Google Pixel Watch QA/Dev, CBSE AI (417), NCERT/IIT Foundation Math (Classes 6–10), Filmora, CapCut, Smart Boards\n" +
-        "• Certifications & Training: Generative AI Certification (IIT Patna), Continuous Professional Development (CPD) on AI & Cybersecurity (S Chand Publishing), Professional Communication & VBA Automation"
-    },
-    {
-      id: "s_projects",
-      symbol: "🚀",
-      title: "Projects, Flash Cards & Initiatives",
-      scale: 1,
-      rotateDeg: 0,
-      padPx: 5,
-      body:
-        "• Google Pixel Watch & National Australia Bank (NAB) — Virtusa: Developed and maintained Java + Selenium automated test suites and validated UI/API flows.\n" +
-        "• Visa Cards & Surya Deco Products — Trigent Software: Validated Visa card transaction workflows and enterprise deliverables for Surya Deco Products.\n" +
-        "• Trust Bank SQL DB — Manvision Technologies: Performed SQL database maintenance, table/data checks, and query reliability support.\n" +
-        "• AS ACADEMIAFLOW 360: Automated school master timetable generator and conflict-resolution web app for Classes 6–10.\n" +
-        "• School Flash Cards (GitHub Pages + JSON DB): Landscape A4 flash-card studio for opposite words, 'a/an' phonics, and 1–10 number stars with 50 outline pictures, 52 hollow/banner fonts, drag/resize/rotate controls, multi-pic upload, and database sync.\n" +
-        "• ABC CBSE School Diary, Class 10 AI (417) Portal, Progress Card Pipeline & Photo Studio: GitHub Pages + Firebase school diary (BV1–BV3 & Classes 1–10 with PDF/JPEG export), 60-question timed AI assessment portal, Python + VBA batch progress report generator, and 3D tilt photo border studio.\n" +
-        "• Bright Builders & Auracogency Media: Co-founded Bright Builders (online competitive exam prep for RRB & APPSC) and initiated Auracogency Media (digital marketing, branding, web design & brand strategy)."
-    },
-    {
-      id: "s_edu",
-      symbol: "🎓",
-      title: "Education",
-      scale: 1,
-      rotateDeg: 0,
-      padPx: 5,
-      body:
-        "• B.Tech (JNTUK) — Eswar College of Engineering, Kesanupalli, Narsaraopeta (2012 – 2016) | 79.3%\n" +
-        "• Intermediate — Vidhyardhi Junior College, Kondamodu (2010 – 2012) | 80.3%\n" +
-        "• Secondary School (Class 10, English Medium) — Vidhyardhi Global School, Piduguralla (Classes 6–10, 2004 – 2010) | 84%\n" +
-        "• Primary Schooling — Vikas Public School, Piduguralla (2001 – 2004)"
-    },
-    {
-      id: "s_links",
-      symbol: "🌐",
-      title: "Social Media, Mobile Apps & Web Links",
-      scale: 1,
-      rotateDeg: 0,
-      padPx: 5,
-      body:
-        "• LinkedIn: https://www.linkedin.com/in/sureshkumar-avula\n" +
-        "• X (Twitter): https://x.com/sureshkumar_avula\n" +
-        "• Facebook: https://www.facebook.com/sureshkumar.avula\n" +
-        "• Instagram: https://www.instagram.com/sureshkumar.avula\n" +
-        "• GitHub & Portals: https://github.com/digisuresh1-wq · https://digisuresh1-wq.github.io/sureshkumar-Resume/ · https://digisuresh1-wq.github.io/resume_print/ · https://digisuresh1-wq.github.io/School-flash-cards-db/\n" +
-        "• Mobile & Desktop Apps Used: WhatsApp · YouTube · Google Drive / Docs / Sheets / Forms · Firebase Console · Strava · Upstox · VS Code · Wondershare Filmora · CapCut · AI Studio"
-    },
-    {
-      id: "s_personal",
-      symbol: "🪪",
-      title: "Personal Details",
-      scale: 1,
-      rotateDeg: 0,
-      padPx: 5,
-      body:
-        "• Full Name: Avula Sureshkumar\n" +
-        "• Date of Birth: 27-07-1994\n" +
-        "• Father's Name: Avula Yedukondalu\n" +
-        "• Location: Piduguralla, Palnadu District, Andhra Pradesh, India\n" +
-        "• Languages Known: English, Telugu"
-    }
-  ];
-
-  const THEMES = [
-    { accent: "#1e3a8a", soft: "#f1f5f9", paper: "#ffffff", font: '"Segoe UI", Roboto, Arial, sans-serif' },
-    { accent: "#065f46", soft: "#ecfdf5", paper: "#ffffff", font: 'Georgia, "Times New Roman", serif' },
-    { accent: "#9f1239", soft: "#fff1f2", paper: "#ffffff", font: '"Trebuchet MS", Arial, sans-serif' },
-    { accent: "#5b21b6", soft: "#f5f3ff", paper: "#ffffff", font: 'Verdana, Geneva, sans-serif' },
-    { accent: "#92400e", soft: "#fffbeb", paper: "#ffffff", font: 'Georgia, serif' },
-    { accent: "#115e59", soft: "#f0fdfa", paper: "#ffffff", font: '"Segoe UI", Arial, sans-serif' }
-  ];
-
-  const $ = id => document.getElementById(id);
-  let currentPhotoSrc = MANDATORY_DEFAULT_PHOTO;
-
-  function isValidPhotoString(val) {
-    if (typeof val !== "string") return false;
-    const s = val.trim();
-    return s.startsWith("data:image/jpeg") || s.startsWith("data:image/png") || s.startsWith("data:image/webp") || s.startsWith("data:image/svg+xml") || s.startsWith("http");
-  }
-
-  function applyPhoto(photoCandidate) {
-    const img = $("profilePhoto");
-    const chosen = isValidPhotoString(photoCandidate) ? photoCandidate.trim() : MANDATORY_DEFAULT_PHOTO;
-    currentPhotoSrc = chosen;
-
-    img.onerror = () => {
-      if (img.src !== MANDATORY_DEFAULT_PHOTO) {
-        currentPhotoSrc = MANDATORY_DEFAULT_PHOTO;
-        img.src = MANDATORY_DEFAULT_PHOTO;
-      }
+    const els = {
+      photoInput: document.getElementById("photoInput"),
+      resumePhoto: document.getElementById("resumePhoto"),
+      nameInput: document.getElementById("nameInput"),
+      roleInput: document.getElementById("roleInput"),
+      contactInput: document.getElementById("contactInput"),
+      summaryInput: document.getElementById("summaryInput"),
+      experienceInput: document.getElementById("experienceInput"),
+      skillsInput: document.getElementById("skillsInput"),
+      placeInput: document.getElementById("placeInput"),
+      sigInput: document.getElementById("sigInput"),
+      outName: document.getElementById("outName"),
+      outRole: document.getElementById("outRole"),
+      outContact: document.getElementById("outContact"),
+      outSummary: document.getElementById("outSummary"),
+      outExperience: document.getElementById("outExperience"),
+      outSkills: document.getElementById("outSkills"),
+      outPlace: document.getElementById("outPlace"),
+      outDate: document.getElementById("outDate"),
+      outSig: document.getElementById("outSig")
     };
 
-    img.src = chosen;
-    $("photoBox").style.display = "block";
-    img.style.display = "block";
-  }
+    function formatStampForFilename(date = new Date()) {
+      const pad = (n) => String(n).padStart(2, "0");
+      const dd = pad(date.getDate());
+      const mm = pad(date.getMonth() + 1);
+      const yyyy = date.getFullYear();
+      const HH = pad(date.getHours());
+      const MM = pad(date.getMinutes());
+      const SS = pad(date.getSeconds());
+      return `${dd}${mm}${yyyy}:${HH}:${MM}:${SS}`;
+    }
 
-  function ensurePhotoLoaded() {
-    return new Promise(resolve => {
-      applyPhoto(currentPhotoSrc);
-      const img = $("profilePhoto");
-      if (img.complete && img.naturalWidth > 0) {
-        resolve();
-        return;
-      }
-      const timer = setTimeout(() => {
-        applyPhoto(MANDATORY_DEFAULT_PHOTO);
-        resolve();
-      }, 1200);
-
-      img.onload = () => {
-        clearTimeout(timer);
-        resolve();
-      };
-    });
-  }
-
-  function renderLinesHtml(rawText) {
-    const clean = String(rawText || "")
-      .replace(/<br\s*\/?>/gi, "\n")
-      .replace(/<\/(div|p|li|h[1-6])>/gi, "\n")
-      .replace(/<[^>]+>/g, "");
-    const lines = clean.split("\n").map(l => l.trim()).filter(Boolean);
-    return lines.map(l => `<span class="line-row">${l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>`).join("");
-  }
-
-  function applyLiveResume(data) {
-    const safeData = data && typeof data === "object" ? data : {};
-    const t = THEMES[safeData.themeIdx] || THEMES[0];
-
-    document.documentElement.style.setProperty("--accent", safeData.accent || t.accent);
-    document.documentElement.style.setProperty("--soft", t.soft);
-    document.documentElement.style.setProperty("--paper", t.paper);
-    document.documentElement.style.setProperty("--ink", safeData.ink || "#0f172a");
-    document.documentElement.style.setProperty("--font", safeData.font || t.font);
-    document.documentElement.style.setProperty("--page-scale", String(safeData.pageScale || 1));
-
-    applyPhoto(isValidPhotoString(safeData.photo) ? safeData.photo : MANDATORY_DEFAULT_PHOTO);
-
-    if (safeData.staticFields) {
-      Object.entries(safeData.staticFields).forEach(([k, val]) => {
-        const el = $("f_" + k);
-        if (el && val) el.innerHTML = val;
+    function formatReadableDate(date = new Date()) {
+      return date.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
       });
     }
 
-    const sectionsToRender =
-      Array.isArray(safeData.sections) && safeData.sections.length > 0
-        ? safeData.sections
-        : FALLBACK_SECTIONS;
+    function applyPhoto(src) {
+      els.resumePhoto.src = src && src.trim() !== "" ? src : DEFAULT_PHOTO;
+    }
 
-    const stack = $("sectionsStack");
-    stack.innerHTML = "";
-    sectionsToRender.forEach(sec => {
-      const card = document.createElement("section");
-      card.className = "sec-block";
-
-      const top = document.createElement("div");
-      top.className = "sec-top";
-      top.innerHTML = `<span class="sec-symbol">${sec.symbol || "📌"}</span><h2 class="sec-heading">${sec.title || "Section"}</h2>`;
-
-      const body = document.createElement("div");
-      body.className = "sec-body";
-      body.style.fontSize = (sec.scale || 1) + "em";
-      body.innerHTML = renderLinesHtml(sec.body);
-
-      card.append(top, body);
-      stack.appendChild(card);
+    els.resumePhoto.addEventListener("error", () => {
+      if (!els.resumePhoto.src.endsWith("file_000000001dcc8211a3b43cf0c66358a3.PNG")) {
+        els.resumePhoto.src = DEFAULT_PHOTO;
+      }
     });
 
-    $("syncStatus").textContent = safeData.savedAt
-      ? `Director 2-A4 · Synced: ${safeData.savedAt}`
-      : "Director 2-A4 · Photo Mandatory";
-  }
+    function syncPreview() {
+      els.outName.textContent = els.nameInput.value.trim() || "Sureshkumar Avula";
+      els.outRole.textContent = els.roleInput.value.trim();
+      els.outContact.textContent = els.contactInput.value.trim();
+      els.outSummary.textContent = els.summaryInput.value.trim();
+      els.outExperience.textContent = els.experienceInput.value.trim();
+      els.outSkills.textContent = els.skillsInput.value.trim();
+      els.outPlace.textContent = els.placeInput.value.trim() || "Piduguralla";
+      els.outDate.textContent = formatReadableDate();
+      els.outSig.textContent = els.sigInput.value.trim() || els.outName.textContent;
+      saveState();
+    }
 
-  async function loadLatestData() {
-    let data = null;
-
-    try {
-      const raw = localStorage.getItem(DB_STORAGE_KEY);
-      if (raw) data = JSON.parse(raw);
-    } catch (e) {}
-
-    if (FIREBASE_DB_URL) {
+    function saveState(customPhotoSrc = null) {
+      let existingPhoto = "";
       try {
-        const res = await fetch(FIREBASE_DB_URL + ".json?t=" + Date.now());
-        if (res.ok) {
-          const cloud = await res.json();
-          if (cloud && typeof cloud === "object") {
-            data = { ...(data || {}), ...cloud };
-          }
-        }
-      } catch (e) {}
+        const prev = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        existingPhoto = prev.photo || "";
+      } catch (_) {}
+
+      const photoToSave =
+        customPhotoSrc !== null
+          ? customPhotoSrc
+          : existingPhoto ||
+            (els.resumePhoto.src.startsWith("data:image") ? els.resumePhoto.src : "");
+
+      const payload = {
+        name: els.nameInput.value,
+        role: els.roleInput.value,
+        contact: els.contactInput.value,
+        summary: els.summaryInput.value,
+        experience: els.experienceInput.value,
+        skills: els.skillsInput.value,
+        place: els.placeInput.value,
+        sig: els.sigInput.value,
+        photo: photoToSave
+      };
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (_) {}
     }
 
-    applyLiveResume(data);
-  }
-
-  function buildFileNames() {
-    const now = new Date();
-    const pad = n => String(n).padStart(2, "0");
-    const dd = pad(now.getDate());
-    const mm = pad(now.getMonth() + 1);
-    const yyyy = now.getFullYear();
-    const hh = pad(now.getHours());
-    const min = pad(now.getMinutes());
-    const ss = pad(now.getSeconds());
-    return {
-      display: `Sureshkumar_Avula_${dd}${mm}${yyyy}:${hh}:${min}:${ss}.pdf`,
-      safeOs: `Sureshkumar_Avula_${dd}${mm}${yyyy}_${hh}_${min}_${ss}.pdf`
-    };
-  }
-
-  function convertCanvasToStrictGrayscale(srcCanvas) {
-    const out = document.createElement("canvas");
-    out.width = srcCanvas.width;
-    out.height = srcCanvas.height;
-    const ctx = out.getContext("2d");
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, out.width, out.height);
-    ctx.drawImage(srcCanvas, 0, 0);
-
-    try {
-      const imgData = ctx.getImageData(0, 0, out.width, out.height);
-      const px = imgData.data;
-      for (let i = 0; i < px.length; i += 4) {
-        const g = Math.round(0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]);
-        px[i] = g;
-        px[i + 1] = g;
-        px[i + 2] = g;
-      }
-      ctx.putImageData(imgData, 0, 0);
-    } catch (e) {
-      ctx.filter = "grayscale(100%)";
-      ctx.drawImage(srcCanvas, 0, 0);
-      ctx.filter = "none";
-    }
-    return out;
-  }
-
-  // సెక్షన్ల మధ్యలో లైన్ కట్ అవ్వకుండా Page 1 మరియు Page 2 గా విడిగా రెండర్ చేసే నీట్ 2-A4 PDF జనరేటర్
-  async function generateNeatTwoPagePdfBlob(isBw) {
-    const JsPdfCtor = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : window.jsPDF;
-    const pdf = new JsPdfCtor({ unit: "mm", format: "a4", orientation: "portrait" });
-
-    const pageW = pdf.internal.pageSize.getWidth();
-    const pageH = pdf.internal.pageSize.getHeight();
-    const margin = 6;
-    const innerW = pageW - margin * 2;
-    const innerH = pageH - margin * 2;
-
-    const origCard = $("a4Card");
-    const secBlocks = Array.from(document.querySelectorAll("#sectionsStack .sec-block"));
-
-    // Page 1 కోసం సగం సెక్షన్లు, Page 2 కోసం మిగిలిన సెక్షన్లు (సెక్షన్ మధ్యలో కట్ అవకుండా!)
-    const splitIndex = Math.max(1, Math.ceil(secBlocks.length / 2));
-    const pageGroups = [
-      { isFirst: true, blocks: secBlocks.slice(0, splitIndex) },
-      { isFirst: false, blocks: secBlocks.slice(splitIndex) }
-    ];
-
-    for (let pIdx = 0; pIdx < pageGroups.length; pIdx++) {
-      if (pIdx > 0) pdf.addPage();
-
-      // తాత్కాలిక క్లీన్ A4 పేజీ కంటైనర్
-      const tempPage = document.createElement("article");
-      tempPage.className = "a4-card";
-      tempPage.style.width = "794px";
-      tempPage.style.maxWidth = "794px";
-      tempPage.style.boxShadow = "none";
-
-      if (pageGroups[pIdx].isFirst) {
-        tempPage.appendChild($("sheetHeader").cloneNode(true));
-      }
-
-      pageGroups[pIdx].blocks.forEach(blk => {
-        tempPage.appendChild(blk.cloneNode(true));
-      });
-
-      if (!pageGroups[pIdx].isFirst) {
-        tempPage.appendChild($("signatureZone").cloneNode(true));
-        tempPage.appendChild($("sheetFooter").cloneNode(true));
-      }
-
-      const wrapper = document.createElement("div");
-      wrapper.style.position = "fixed";
-      wrapper.style.left = "-9999px";
-      wrapper.style.top = "0";
-      wrapper.appendChild(tempPage);
-      document.body.appendChild(wrapper);
-
-      let rawCanvas = await html2canvas(tempPage, {
-        scale: 2,
-        useCORS: true,
-        allowTaint: true,
-        backgroundColor: "#ffffff",
-        logging: false
-      });
-
-      document.body.removeChild(wrapper);
-
-      const finalCanvas = isBw ? convertCanvasToStrictGrayscale(rawCanvas) : rawCanvas;
-      const imgUrl = finalCanvas.toDataURL("image/jpeg", 0.96);
-
-      const aspect = finalCanvas.height / finalCanvas.width;
-      let drawW = innerW;
-      let drawH = drawW * aspect;
-
-      if (drawH > innerH) {
-        drawH = innerH;
-        drawW = drawH / aspect;
-      }
-
-      const x = margin + (innerW - drawW) / 2;
-      const y = margin;
-
-      pdf.addImage(imgUrl, "JPEG", x, y, drawW, drawH);
-      pdf.setDrawColor(30, 58, 138);
-      pdf.setLineWidth(0.5);
-      pdf.rect(margin, margin, innerW, innerH);
-    }
-
-    return pdf.output("blob");
-  }
-
-  async function exportAndSaveInFolder(mode) {
-    await ensurePhotoLoaded();
-
-    const isBw = mode === "bw";
-    document.body.classList.toggle("bw-active", isBw);
-
-    const names = buildFileNames();
-    $("modalFileName").textContent = names.display;
-    $("modalHeading").textContent = isBw ? "Creating Folder & Neat 2-Page B/W PDF..." : "Creating Folder & Neat 2-Page Colour PDF...";
-    $("modalSubText").textContent = "Creating folder 'sureshkumar Avula resume'...";
-    $("folderModal").classList.add("open");
-
-    await new Promise(r => setTimeout(r, 350));
-
-    try {
-      const pdfBlob = await generateNeatTwoPagePdfBlob(isBw);
-
-      if (window.showDirectoryPicker) {
-        try {
-          const rootDir = await window.showDirectoryPicker({ mode: "readwrite" });
-          const targetFolder = await rootDir.getDirectoryHandle("sureshkumar Avula resume", { create: true });
-          $("modalSubText").textContent = "Folder 'sureshkumar Avula resume' ready! Saving 2-page PDF...";
-
-          const fileHandle = await targetFolder.getFileHandle(names.safeOs, { create: true });
-          const writable = await fileHandle.createWritable();
-          await writable.write(pdfBlob);
-          await writable.close();
-
-          $("modalHeading").textContent = "Saved Neat 2-Page PDF!";
-          $("modalSubText").textContent = `Saved in: sureshkumar Avula resume/${names.safeOs}`;
-          setTimeout(() => {
-            $("folderModal").classList.remove("open");
-            document.body.classList.remove("bw-active");
-          }, 1500);
+    function loadState() {
+      els.outDate.textContent = formatReadableDate();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          applyPhoto(DEFAULT_PHOTO);
+          syncPreview();
           return;
-        } catch (dirErr) {}
-      }
+        }
+        const data = JSON.parse(raw);
+        if (data.name !== undefined) els.nameInput.value = data.name;
+        if (data.role !== undefined) els.roleInput.value = data.role;
+        if (data.contact !== undefined) els.contactInput.value = data.contact;
+        if (data.summary !== undefined) els.summaryInput.value = data.summary;
+        if (data.experience !== undefined) els.experienceInput.value = data.experience;
+        if (data.skills !== undefined) els.skillsInput.value = data.skills;
+        if (data.place !== undefined) els.placeInput.value = data.place;
+        if (data.sig !== undefined) els.sigInput.value = data.sig;
 
-      $("modalSubText").textContent = "Downloading neat 2-page PDF (Save inside 'sureshkumar Avula resume' folder)...";
-      const blobUrl = URL.createObjectURL(pdfBlob);
-      const a = document.createElement("a");
-      a.href = blobUrl;
-      a.download = names.safeOs;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
-    } catch (err) {
-      $("folderModal").classList.remove("open");
-      window.print();
+        applyPhoto(data.photo && data.photo.trim() !== "" ? data.photo : DEFAULT_PHOTO);
+      } catch (_) {
+        applyPhoto(DEFAULT_PHOTO);
+      }
+      syncPreview();
     }
 
-    setTimeout(() => {
-      $("folderModal").classList.remove("open");
-      if (!isBw) document.body.classList.remove("bw-active");
-    }, 1200);
-  }
+    els.photoInput.addEventListener("change", (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        applyPhoto(dataUrl);
+        saveState(dataUrl);
+      };
+      reader.readAsDataURL(file);
+    });
 
-  $("btnColorPdf").addEventListener("click", () => {
-    document.body.classList.remove("bw-active");
-    exportAndSaveInFolder("colour");
-  });
+    function resetPhotoToDefault() {
+      els.photoInput.value = "";
+      applyPhoto(DEFAULT_PHOTO);
+      saveState("");
+    }
 
-  $("btnBwPdf").addEventListener("click", () => {
-    exportAndSaveInFolder("bw");
-  });
+    function clearSavedData() {
+      localStorage.removeItem(STORAGE_KEY);
+      window.location.reload();
+    }
 
-  window.addEventListener("storage", e => {
-    if (e.key === DB_STORAGE_KEY || e.key === PHOTO_STORAGE_KEY) loadLatestData();
-  });
+    function printResume(blackAndWhite) {
+      const cleanName = (els.nameInput.value.trim() || "Resume").replace(/\s+/g, "_");
+      const originalTitle = document.title;
+      document.title = `${cleanName}_${formatStampForFilename()}`;
+      document.body.classList.toggle("bw-mode", Boolean(blackAndWhite));
 
-  applyPhoto(MANDATORY_DEFAULT_PHOTO);
-  applyLiveResume(null);
-  loadLatestData();
-  setInterval(loadLatestData, 4000);
-</script>
+      window.print();
+
+      setTimeout(() => {
+        document.body.classList.remove("bw-mode");
+        document.title = originalTitle;
+      }, 600);
+    }
+
+    [
+      els.nameInput,
+      els.roleInput,
+      els.contactInput,
+      els.summaryInput,
+      els.experienceInput,
+      els.skillsInput,
+      els.placeInput,
+      els.sigInput
+    ].forEach((input) => input.addEventListener("input", syncPreview));
+
+    document.addEventListener("DOMContentLoaded", loadState);
+  </script>
 </body>
 </html>
