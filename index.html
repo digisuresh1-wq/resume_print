@@ -87,7 +87,6 @@
     justify-content: center;
   }
 
-  /* Desktop A4 Executive Sheet Width */
   .a4-card {
     width: 794px;
     max-width: 100%;
@@ -329,7 +328,7 @@
 <div class="print-bar">
   <button type="button" class="btn-print btn-color" id="btnColorPdf">Colour PDF (2 A4)</button>
   <button type="button" class="btn-print btn-bw" id="btnBwPdf">B/W PDF (2 A4)</button>
-  <span class="status-pill" id="syncStatus">Director 2-A4 · Photo Mandatory</span>
+  <span class="status-pill" id="syncStatus">All Devices Photo · Live Sync</span>
 </div>
 
 <div class="folder-modal" id="folderModal">
@@ -337,7 +336,7 @@
     <div class="folder-anim">📁</div>
     <h3 style="margin:6px 0;color:#38bdf8;" id="modalHeading">Preparing Neat 2-Page A4 PDF...</h3>
     <div style="font-size:12px;color:#cbd5e1;">Folder: <strong>sureshkumar Avula resume</strong></div>
-    <div class="name-chip" id="modalFileName">Sureshkumar_Avula_06122026:07:10:00.pdf</div>
+    <div class="name-chip" id="modalFileName">Sureshkumar_Avula_06122026:11:28:00.pdf</div>
     <div style="font-size:11.5px;color:#94a3b8;" id="modalSubText">Splitting cleanly by section without cutting text...</div>
   </div>
 </div>
@@ -380,18 +379,26 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
   const PHOTO_STORAGE_KEY = "sureshkumar_permanent_photo_v1";
   const FIREBASE_DB_URL = "https://sureshkumar-reaume-sync-default-rtdb.firebaseio.com/resume_live";
 
-  const MANDATORY_DEFAULT_PHOTO =
+  // ప్రతి మొబైల్‌లో మీ అసలు ఫోటో రావాలంటే ఇక్కడ మీ ఫోటో యొక్క data:image/... లేదా https://... URL పెట్టండి
+  const EMBEDDED_USER_PHOTO = "";
+
+  // అదే రిపోజిటరీలో ఫోటో ఫైల్ అప్‌లోడ్ చేస్తే ఆటోమేటిక్‌గా పట్టుకునే పాత్
+  const REPO_PHOTO_CANDIDATES = [
+    EMBEDDED_USER_PHOTO,
+    "./file_000000001dcc8211a3b43cf0c66358a3.PNG",
+    "./file_000000001dcc8211a3b43cf0c66358a3.png",
+    "./photo.jpg",
+    "./profile.jpg"
+  ].filter(Boolean);
+
+  const FALLBACK_AVATAR =
     "data:image/svg+xml;charset=UTF-8," +
     encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="280" viewBox="0 0 240 280">
         <rect width="240" height="280" fill="#1e3a8a"/>
         <circle cx="120" cy="96" r="44" fill="#fde68a"/>
         <path d="M48 248 C52 184, 188 184, 192 248 Z" fill="#2563eb"/>
-        <circle cx="104" cy="92" r="4.5" fill="#0f172a"/>
-        <circle cx="136" cy="92" r="4.5" fill="#0f172a"/>
-        <path d="M104 112 Q120 124 136 112" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-        <rect x="24" y="250" width="192" height="22" rx="6" fill="#38bdf8"/>
-        <text x="120" y="265" font-family="Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#0f172a" text-anchor="middle">SURESHKUMAR AVULA</text>
+        <text x="120" y="265" font-family="Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">SURESHKUMAR AVULA</text>
       </svg>`
     );
 
@@ -513,46 +520,68 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
   ];
 
   const $ = id => document.getElementById(id);
-  let currentPhotoSrc = MANDATORY_DEFAULT_PHOTO;
+  let activePhotoSrc = EMBEDDED_USER_PHOTO || FALLBACK_AVATAR;
 
-  function isValidPhotoString(val) {
+  function isRealUploadedPhoto(val) {
     if (typeof val !== "string") return false;
     const s = val.trim();
-    return s.startsWith("data:image/jpeg") || s.startsWith("data:image/png") || s.startsWith("data:image/webp") || s.startsWith("data:image/svg+xml") || s.startsWith("http");
+    if (s.length < 40) return false;
+    if (s.startsWith("data:image/svg+xml")) return false;
+    return s.startsWith("data:image/jpeg") || s.startsWith("data:image/png") || s.startsWith("data:image/webp") || s.startsWith("http") || s.startsWith("./");
   }
 
-  function applyPhoto(photoCandidate) {
+  // ఏ మొబైల్‌లోనైనా పనిచేసేలా ఫోటో సోర్స్‌లను వరుసగా ట్రై చేసే ఫంక్షన్
+  function resolveCrossDevicePhoto(cloudPhoto) {
+    if (isRealUploadedPhoto(cloudPhoto)) return cloudPhoto.trim();
+    if (isRealUploadedPhoto(EMBEDDED_USER_PHOTO)) return EMBEDDED_USER_PHOTO.trim();
+    try {
+      const localP = localStorage.getItem(PHOTO_STORAGE_KEY);
+      if (isRealUploadedPhoto(localP)) return localP.trim();
+    } catch (e) {}
+    return REPO_PHOTO_CANDIDATES[0] || FALLBACK_AVATAR;
+  }
+
+  function applyPhotoWithFallbackChain(primarySrc) {
     const img = $("profilePhoto");
-    const chosen = isValidPhotoString(photoCandidate) ? photoCandidate.trim() : MANDATORY_DEFAULT_PHOTO;
-    currentPhotoSrc = chosen;
+    const queue = [
+      primarySrc,
+      EMBEDDED_USER_PHOTO,
+      ...REPO_PHOTO_CANDIDATES,
+      FALLBACK_AVATAR
+    ].filter((v, idx, arr) => typeof v === "string" && v.trim().length > 0 && arr.indexOf(v) === idx);
+
+    let qIdx = 0;
+
+    function tryNext() {
+      if (qIdx >= queue.length) {
+        img.src = FALLBACK_AVATAR;
+        activePhotoSrc = FALLBACK_AVATAR;
+        return;
+      }
+      const nextUrl = queue[qIdx++];
+      activePhotoSrc = nextUrl;
+      img.src = nextUrl;
+    }
 
     img.onerror = () => {
-      if (img.src !== MANDATORY_DEFAULT_PHOTO) {
-        currentPhotoSrc = MANDATORY_DEFAULT_PHOTO;
-        img.src = MANDATORY_DEFAULT_PHOTO;
-      }
+      tryNext();
     };
 
-    img.src = chosen;
     $("photoBox").style.display = "block";
     img.style.display = "block";
+    tryNext();
   }
 
   function ensurePhotoLoaded() {
     return new Promise(resolve => {
-      applyPhoto(currentPhotoSrc);
       const img = $("profilePhoto");
       if (img.complete && img.naturalWidth > 0) {
         resolve();
         return;
       }
-      const timer = setTimeout(() => {
-        applyPhoto(MANDATORY_DEFAULT_PHOTO);
-        resolve();
-      }, 1200);
-
+      const t = setTimeout(resolve, 1200);
       img.onload = () => {
-        clearTimeout(timer);
+        clearTimeout(t);
         resolve();
       };
     });
@@ -578,7 +607,8 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
     document.documentElement.style.setProperty("--font", safeData.font || t.font);
     document.documentElement.style.setProperty("--page-scale", String(safeData.pageScale || 1));
 
-    applyPhoto(isValidPhotoString(safeData.photo) ? safeData.photo : MANDATORY_DEFAULT_PHOTO);
+    const bestPhoto = resolveCrossDevicePhoto(safeData.photo);
+    applyPhotoWithFallbackChain(bestPhoto);
 
     if (safeData.staticFields) {
       Object.entries(safeData.staticFields).forEach(([k, val]) => {
@@ -612,8 +642,8 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
     });
 
     $("syncStatus").textContent = safeData.savedAt
-      ? `Director 2-A4 · Synced: ${safeData.savedAt}`
-      : "Director 2-A4 · Photo Mandatory";
+      ? `All Devices Photo · Synced: ${safeData.savedAt}`
+      : "All Devices Photo · Live Sync";
   }
 
   async function loadLatestData() {
@@ -681,7 +711,6 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
     return out;
   }
 
-  // సెక్షన్ల మధ్యలో లైన్ కట్ అవ్వకుండా Page 1 మరియు Page 2 గా విడిగా రెండర్ చేసే నీట్ 2-A4 PDF జనరేటర్
   async function generateNeatTwoPagePdfBlob(isBw) {
     const JsPdfCtor = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : window.jsPDF;
     const pdf = new JsPdfCtor({ unit: "mm", format: "a4", orientation: "portrait" });
@@ -692,10 +721,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
     const innerW = pageW - margin * 2;
     const innerH = pageH - margin * 2;
 
-    const origCard = $("a4Card");
     const secBlocks = Array.from(document.querySelectorAll("#sectionsStack .sec-block"));
-
-    // Page 1 కోసం సగం సెక్షన్లు, Page 2 కోసం మిగిలిన సెక్షన్లు (సెక్షన్ మధ్యలో కట్ అవకుండా!)
     const splitIndex = Math.max(1, Math.ceil(secBlocks.length / 2));
     const pageGroups = [
       { isFirst: true, blocks: secBlocks.slice(0, splitIndex) },
@@ -705,7 +731,6 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
     for (let pIdx = 0; pIdx < pageGroups.length; pIdx++) {
       if (pIdx > 0) pdf.addPage();
 
-      // తాత్కాలిక క్లీన్ A4 పేజీ కంటైనర్
       const tempPage = document.createElement("article");
       tempPage.className = "a4-card";
       tempPage.style.width = "794px";
@@ -732,7 +757,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
       wrapper.appendChild(tempPage);
       document.body.appendChild(wrapper);
 
-      let rawCanvas = await html2canvas(tempPage, {
+      const rawCanvas = await html2canvas(tempPage, {
         scale: 2,
         useCORS: true,
         allowTaint: true,
@@ -837,7 +862,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
     if (e.key === DB_STORAGE_KEY || e.key === PHOTO_STORAGE_KEY) loadLatestData();
   });
 
-  applyPhoto(MANDATORY_DEFAULT_PHOTO);
+  applyPhotoWithFallbackChain(resolveCrossDevicePhoto(null));
   applyLiveResume(null);
   loadLatestData();
   setInterval(loadLatestData, 4000);
