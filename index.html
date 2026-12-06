@@ -4,20 +4,20 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0f172a" />
-<title>Sureshkumar Avula | Resume Print (2 A4)</title>
+<title>Sureshkumar Avula | Executive Resume (2 A4)</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
   :root {
-    --accent: #1d4ed8;
-    --soft: #eff6ff;
+    --accent: #1e3a8a;
+    --soft: #f1f5f9;
     --ink: #0f172a;
-    --muted: #475569;
+    --muted: #334155;
     --paper: #ffffff;
-    --line: #94a3b8;
-    --font: "Segoe UI", Arial, sans-serif;
-    --radius: 10px;
-    --page-pad: 7mm 9mm;
+    --line: #cbd5e1;
+    --font: "Segoe UI", Roboto, Arial, sans-serif;
+    --radius: 8px;
+    --page-pad: 8mm 10mm;
     --page-scale: 1;
     --text-3d: none;
   }
@@ -62,7 +62,7 @@
   .btn-color {
     background: #2563eb;
     color: #ffffff;
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
   }
 
   .btn-bw {
@@ -87,26 +87,28 @@
     justify-content: center;
   }
 
+  /* Desktop A4 Executive Sheet Width */
   .a4-card {
-    width: 210mm;
+    width: 794px;
     max-width: 100%;
     background: var(--paper);
     color: var(--ink);
     border-radius: var(--radius);
     border: 2px solid var(--accent);
-    padding: var(--page-pad);
-    font-size: calc(9.2pt * var(--page-scale));
-    line-height: 1.32;
+    padding: 18px 22px;
+    font-size: calc(12.2px * var(--page-scale));
+    line-height: 1.42;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
   }
 
   .sheet-header {
     display: flex;
+    flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    padding: 6px 9px;
-    margin-bottom: 6px;
+    gap: 16px;
+    padding: 11px 14px;
+    margin-bottom: 10px;
     border: 1.5px solid var(--accent);
     border-radius: 8px;
     background: var(--soft);
@@ -115,29 +117,28 @@
   .header-copy {
     flex: 1;
     min-width: 0;
+    text-align: left;
   }
 
   .res-name {
-    margin: 0 0 2px;
-    font-size: calc(20pt * var(--page-scale));
+    margin: 0 0 3px;
+    font-size: calc(24px * var(--page-scale));
     font-weight: 800;
     color: var(--accent);
-    text-shadow: var(--text-3d);
-    line-height: 1.08;
+    line-height: 1.12;
   }
 
   .res-role {
-    font-size: calc(9.8pt * var(--page-scale));
+    font-size: calc(12.2px * var(--page-scale));
     font-weight: 700;
-    margin-bottom: 2px;
+    margin-bottom: 4px;
     color: var(--ink);
-    text-shadow: var(--text-3d);
   }
 
   .res-contact {
-    font-size: calc(8.6pt * var(--page-scale));
+    font-size: calc(11px * var(--page-scale));
     color: var(--muted);
-    line-height: 1.32;
+    line-height: 1.42;
     white-space: pre-line;
   }
 
@@ -145,8 +146,8 @@
     width: 96px;
     height: 112px;
     flex: 0 0 96px;
-    border-radius: 8px;
-    border: 2.5px solid var(--accent);
+    border-radius: 7px;
+    border: 2px solid var(--accent);
     background: #ffffff;
     overflow: hidden;
     display: block !important;
@@ -163,47 +164,46 @@
   }
 
   .sec-block {
-    margin-top: 6px;
-    padding: 5px 8px;
-    border-radius: 6px;
-    border: 1.5px solid var(--line);
+    margin-top: 9px;
+    padding: 9px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
     background: #ffffff;
-    break-inside: avoid;
-    page-break-inside: avoid;
   }
 
   .sec-top {
     display: flex;
     align-items: center;
-    gap: 6px;
-    border-bottom: 1.5px solid var(--accent);
-    padding-bottom: 2px;
-    margin-bottom: 4px;
+    gap: 7px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
   }
 
   .sec-symbol {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .sec-heading {
     margin: 0;
-    font-size: calc(10.2pt * var(--page-scale));
+    font-size: calc(12.5px * var(--page-scale));
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.5px;
     color: var(--accent);
-    text-shadow: var(--text-3d);
   }
 
   .sec-body {
-    padding: 1px 3px;
+    padding: 1px 2px;
   }
 
   .line-row {
     display: block;
-    margin-bottom: 2px;
-    font-size: calc(9pt * var(--page-scale));
-    line-height: 1.3;
+    margin-bottom: 3px;
+    font-size: calc(11.6px * var(--page-scale));
+    line-height: 1.4;
+    color: var(--ink);
   }
 
   .line-row:last-child {
@@ -211,16 +211,15 @@
   }
 
   .signature-zone {
-    margin-top: 7px;
-    padding: 6px 9px;
-    border: 1.5px solid var(--line);
+    margin-top: 10px;
+    padding: 9px 12px;
+    border: 1px solid var(--line);
     border-radius: 7px;
+    background: #f8fafc;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 10px;
-    break-inside: avoid;
-    page-break-inside: avoid;
+    gap: 14px;
   }
 
   .sig-box {
@@ -229,32 +228,29 @@
 
   .sig-script {
     font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive;
-    font-size: 18pt;
+    font-size: 22px;
     color: var(--accent);
-    text-shadow: var(--text-3d);
     line-height: 1.05;
   }
 
   .sig-line {
     border-top: 1.5px solid var(--ink);
-    padding-top: 2px;
-    font-size: 8.8pt;
+    padding-top: 3px;
+    font-size: 11px;
     font-weight: 700;
     color: var(--ink);
-    min-width: 160px;
+    min-width: 175px;
   }
 
   .sheet-footer {
-    margin-top: 6px;
-    padding-top: 4px;
-    border-top: 1.5px solid var(--line);
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 8.5pt;
+    font-size: 10.5px;
     color: var(--muted);
-    break-inside: avoid;
-    page-break-inside: avoid;
   }
 
   .brand-mark {
@@ -314,39 +310,17 @@
   body.bw-active,
   body.bw-active .a4-card,
   body.bw-active .a4-card * {
-    filter: grayscale(100%) contrast(1.08) !important;
+    filter: grayscale(100%) contrast(1.06) !important;
   }
 
   body.bw-active .a4-card {
     --accent: #000000 !important;
-    --soft: #ffffff !important;
+    --soft: #f4f4f5 !important;
     --ink: #000000 !important;
-    --muted: #111111 !important;
-    --line: #000000 !important;
+    --muted: #1e293b !important;
+    --line: #334155 !important;
     background: #ffffff !important;
     color: #000000 !important;
-  }
-
-  @media (max-width: 640px) {
-    .a4-stage {
-      display: block;
-      padding: 10px 6px 40px;
-    }
-    .a4-card {
-      width: 100%;
-      padding: 10px 8px;
-    }
-    .sheet-header {
-      flex-direction: column-reverse;
-      text-align: center;
-    }
-    .signature-zone {
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .sig-box {
-      text-align: left;
-    }
   }
 </style>
 </head>
@@ -355,22 +329,22 @@
 <div class="print-bar">
   <button type="button" class="btn-print btn-color" id="btnColorPdf">Colour PDF (2 A4)</button>
   <button type="button" class="btn-print btn-bw" id="btnBwPdf">B/W PDF (2 A4)</button>
-  <span class="status-pill" id="syncStatus">Exact 2 A4 · Photo Mandatory</span>
+  <span class="status-pill" id="syncStatus">Director 2-A4 · Photo Mandatory</span>
 </div>
 
 <div class="folder-modal" id="folderModal">
   <div class="folder-card">
     <div class="folder-anim">📁</div>
-    <h3 style="margin:6px 0;color:#38bdf8;" id="modalHeading">Creating Folder &amp; 2-Page A4 PDF...</h3>
+    <h3 style="margin:6px 0;color:#38bdf8;" id="modalHeading">Preparing Neat 2-Page A4 PDF...</h3>
     <div style="font-size:12px;color:#cbd5e1;">Folder: <strong>sureshkumar Avula resume</strong></div>
-    <div class="name-chip" id="modalFileName">Sureshkumar_Avula_06122026:06:48:00.pdf</div>
-    <div style="font-size:11.5px;color:#94a3b8;" id="modalSubText">Fitting full matter cleanly into 2 A4 pages...</div>
+    <div class="name-chip" id="modalFileName">Sureshkumar_Avula_06122026:07:10:00.pdf</div>
+    <div style="font-size:11.5px;color:#94a3b8;" id="modalSubText">Splitting cleanly by section without cutting text...</div>
   </div>
 </div>
 
 <main class="a4-stage">
   <article class="a4-card" id="a4Card">
-    <header class="sheet-header">
+    <header class="sheet-header" id="sheetHeader">
       <div class="header-copy">
         <h1 class="res-name" id="f_full_name">Sureshkumar Avula</h1>
         <div class="res-role" id="f_headline">AI In-Charge &amp; Faculty (CBSE 417) | IT Coordinator &amp; Lab In-Charge | Java &amp; Selenium Developer/QA Lead | SQL DB Specialist</div>
@@ -384,7 +358,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
 
     <div id="sectionsStack"></div>
 
-    <div class="signature-zone">
+    <div class="signature-zone" id="signatureZone">
       <div class="res-contact" id="f_decl_text">
         I hereby declare that all the information furnished above is true and accurate to the best of my knowledge and belief.
       </div>
@@ -394,9 +368,9 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
       </div>
     </div>
 
-    <footer class="sheet-footer">
+    <footer class="sheet-footer" id="sheetFooter">
       <span class="brand-mark" id="f_copyright_mark">@ Sureshkumar Avula</span>
-      <span id="footerDate">2-Page A4 Verified Print</span>
+      <span id="footerDate">2-Page A4 Executive Resume</span>
     </footer>
   </article>
 </main>
@@ -530,20 +504,12 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
   ];
 
   const THEMES = [
-    { accent: "#1d4ed8", soft: "#eff6ff", paper: "#ffffff", font: '"Segoe UI", Arial, sans-serif' },
-    { accent: "#047857", soft: "#ecfdf5", paper: "#ffffff", font: 'Georgia, "Times New Roman", serif' },
-    { accent: "#be123c", soft: "#fff1f2", paper: "#ffffff", font: '"Trebuchet MS", Arial, sans-serif' },
-    { accent: "#6d28d9", soft: "#f5f3ff", paper: "#ffffff", font: 'Verdana, Geneva, sans-serif' },
-    { accent: "#b45309", soft: "#fffbeb", paper: "#ffffff", font: 'Georgia, serif' },
-    { accent: "#0f766e", soft: "#f0fdfa", paper: "#ffffff", font: '"Segoe UI", Arial, sans-serif' }
-  ];
-
-  const TEXT_3D_STYLES = [
-    "none",
-    "1px 1px 0 #93c5fd, 2px 2px 0 #60a5fa, 3px 3px 6px rgba(15,23,42,0.25)",
-    "0 2px 0 #cbd5e1, 0 4px 8px rgba(15,23,42,0.35)",
-    "0 0 6px rgba(56,189,248,0.85), 2px 2px 4px rgba(15,23,42,0.4)",
-    "1px 1px 0 #fef08a, 2px 2px 0 #d97706, 3px 3px 6px rgba(0,0,0,0.28)"
+    { accent: "#1e3a8a", soft: "#f1f5f9", paper: "#ffffff", font: '"Segoe UI", Roboto, Arial, sans-serif' },
+    { accent: "#065f46", soft: "#ecfdf5", paper: "#ffffff", font: 'Georgia, "Times New Roman", serif' },
+    { accent: "#9f1239", soft: "#fff1f2", paper: "#ffffff", font: '"Trebuchet MS", Arial, sans-serif' },
+    { accent: "#5b21b6", soft: "#f5f3ff", paper: "#ffffff", font: 'Verdana, Geneva, sans-serif' },
+    { accent: "#92400e", soft: "#fffbeb", paper: "#ffffff", font: 'Georgia, serif' },
+    { accent: "#115e59", soft: "#f0fdfa", paper: "#ffffff", font: '"Segoe UI", Arial, sans-serif' }
   ];
 
   const $ = id => document.getElementById(id);
@@ -610,9 +576,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
     document.documentElement.style.setProperty("--paper", t.paper);
     document.documentElement.style.setProperty("--ink", safeData.ink || "#0f172a");
     document.documentElement.style.setProperty("--font", safeData.font || t.font);
-    document.documentElement.style.setProperty("--page-pad", safeData.marginPad || "7mm 9mm");
     document.documentElement.style.setProperty("--page-scale", String(safeData.pageScale || 1));
-    document.documentElement.style.setProperty("--text-3d", TEXT_3D_STYLES[safeData.text3dIdx] || "none");
 
     applyPhoto(isValidPhotoString(safeData.photo) ? safeData.photo : MANDATORY_DEFAULT_PHOTO);
 
@@ -641,8 +605,6 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
       const body = document.createElement("div");
       body.className = "sec-body";
       body.style.fontSize = (sec.scale || 1) + "em";
-      body.style.padding = (sec.padPx || 5) + "px";
-      body.style.transform = `rotate(${Number(sec.rotateDeg) || 0}deg)`;
       body.innerHTML = renderLinesHtml(sec.body);
 
       card.append(top, body);
@@ -650,8 +612,8 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
     });
 
     $("syncStatus").textContent = safeData.savedAt
-      ? `2 A4 · Synced: ${safeData.savedAt}`
-      : "Exact 2 A4 · Photo Mandatory";
+      ? `Director 2-A4 · Synced: ${safeData.savedAt}`
+      : "Director 2-A4 · Photo Mandatory";
   }
 
   async function loadLatestData() {
@@ -719,73 +681,87 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
     return out;
   }
 
-  // మాటర్ ఏదీ పోకుండా కచ్చితంగా 2 A4 పేజీలలోనే (Page 1 & Page 2) PDF తయారు చేస్తుంది
-  async function generateExactTwoPagePdfBlob(element, isBw) {
-    const rawCanvas = await html2canvas(element, {
-      scale: 2,
-      useCORS: true,
-      allowTaint: true,
-      backgroundColor: "#ffffff",
-      logging: false
-    });
-
-    const sourceCanvas = isBw ? convertCanvasToStrictGrayscale(rawCanvas) : rawCanvas;
+  // సెక్షన్ల మధ్యలో లైన్ కట్ అవ్వకుండా Page 1 మరియు Page 2 గా విడిగా రెండర్ చేసే నీట్ 2-A4 PDF జనరేటర్
+  async function generateNeatTwoPagePdfBlob(isBw) {
     const JsPdfCtor = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : window.jsPDF;
     const pdf = new JsPdfCtor({ unit: "mm", format: "a4", orientation: "portrait" });
 
     const pageW = pdf.internal.pageSize.getWidth();
     const pageH = pdf.internal.pageSize.getHeight();
-    const margin = 5;
+    const margin = 6;
     const innerW = pageW - margin * 2;
     const innerH = pageH - margin * 2;
 
-    // మొత్తం క్యాన్వాస్‌ను 2 సమాన A4 భాగాలుగా (Page 1 & Page 2) విడగొట్టి, ప్రతి పేజీలో మాటర్ కట్ అవ్వకుండా innerH లో ఫిట్ చేస్తాం
-    const halfH = Math.ceil(sourceCanvas.height / 2);
-    const slices = [
-      { sy: 0, sh: halfH },
-      { sy: halfH, sh: Math.max(1, sourceCanvas.height - halfH) }
+    const origCard = $("a4Card");
+    const secBlocks = Array.from(document.querySelectorAll("#sectionsStack .sec-block"));
+
+    // Page 1 కోసం సగం సెక్షన్లు, Page 2 కోసం మిగిలిన సెక్షన్లు (సెక్షన్ మధ్యలో కట్ అవకుండా!)
+    const splitIndex = Math.max(1, Math.ceil(secBlocks.length / 2));
+    const pageGroups = [
+      { isFirst: true, blocks: secBlocks.slice(0, splitIndex) },
+      { isFirst: false, blocks: secBlocks.slice(splitIndex) }
     ];
 
-    slices.forEach((sl, idx) => {
-      if (idx > 0) pdf.addPage();
+    for (let pIdx = 0; pIdx < pageGroups.length; pIdx++) {
+      if (pIdx > 0) pdf.addPage();
 
-      const sliceCanvas = document.createElement("canvas");
-      sliceCanvas.width = sourceCanvas.width;
-      sliceCanvas.height = sl.sh;
-      const sctx = sliceCanvas.getContext("2d");
-      sctx.fillStyle = "#ffffff";
-      sctx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
-      sctx.drawImage(
-        sourceCanvas,
-        0,
-        sl.sy,
-        sourceCanvas.width,
-        sl.sh,
-        0,
-        0,
-        sourceCanvas.width,
-        sl.sh
-      );
+      // తాత్కాలిక క్లీన్ A4 పేజీ కంటైనర్
+      const tempPage = document.createElement("article");
+      tempPage.className = "a4-card";
+      tempPage.style.width = "794px";
+      tempPage.style.maxWidth = "794px";
+      tempPage.style.boxShadow = "none";
 
-      const sliceUrl = sliceCanvas.toDataURL("image/jpeg", 0.96);
-      const ratio = sl.sh / sourceCanvas.width;
-      let drawW = innerW;
-      let drawH = drawW * ratio;
-
-      // ఒకవేళ స్లైస్ ఎత్తు A4 పేజీ లోపలి ఎత్తు కంటే ఎక్కువైతే పేజీలోనే మాటర్ పూర్తిగా ఫిట్ చేస్తుంది
-      if (drawH > innerH) {
-        drawH = innerH;
-        drawW = drawH / ratio;
+      if (pageGroups[pIdx].isFirst) {
+        tempPage.appendChild($("sheetHeader").cloneNode(true));
       }
 
-      const xOffset = margin + (innerW - drawW) / 2;
-      const yOffset = margin;
+      pageGroups[pIdx].blocks.forEach(blk => {
+        tempPage.appendChild(blk.cloneNode(true));
+      });
 
-      pdf.addImage(sliceUrl, "JPEG", xOffset, yOffset, drawW, drawH);
-      pdf.setDrawColor(0, 0, 0);
+      if (!pageGroups[pIdx].isFirst) {
+        tempPage.appendChild($("signatureZone").cloneNode(true));
+        tempPage.appendChild($("sheetFooter").cloneNode(true));
+      }
+
+      const wrapper = document.createElement("div");
+      wrapper.style.position = "fixed";
+      wrapper.style.left = "-9999px";
+      wrapper.style.top = "0";
+      wrapper.appendChild(tempPage);
+      document.body.appendChild(wrapper);
+
+      let rawCanvas = await html2canvas(tempPage, {
+        scale: 2,
+        useCORS: true,
+        allowTaint: true,
+        backgroundColor: "#ffffff",
+        logging: false
+      });
+
+      document.body.removeChild(wrapper);
+
+      const finalCanvas = isBw ? convertCanvasToStrictGrayscale(rawCanvas) : rawCanvas;
+      const imgUrl = finalCanvas.toDataURL("image/jpeg", 0.96);
+
+      const aspect = finalCanvas.height / finalCanvas.width;
+      let drawW = innerW;
+      let drawH = drawW * aspect;
+
+      if (drawH > innerH) {
+        drawH = innerH;
+        drawW = drawH / aspect;
+      }
+
+      const x = margin + (innerW - drawW) / 2;
+      const y = margin;
+
+      pdf.addImage(imgUrl, "JPEG", x, y, drawW, drawH);
+      pdf.setDrawColor(30, 58, 138);
       pdf.setLineWidth(0.5);
       pdf.rect(margin, margin, innerW, innerH);
-    });
+    }
 
     return pdf.output("blob");
   }
@@ -798,14 +774,14 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
 
     const names = buildFileNames();
     $("modalFileName").textContent = names.display;
-    $("modalHeading").textContent = isBw ? "Creating Folder & 2-Page B/W PDF..." : "Creating Folder & 2-Page Colour PDF...";
+    $("modalHeading").textContent = isBw ? "Creating Folder & Neat 2-Page B/W PDF..." : "Creating Folder & Neat 2-Page Colour PDF...";
     $("modalSubText").textContent = "Creating folder 'sureshkumar Avula resume'...";
     $("folderModal").classList.add("open");
 
     await new Promise(r => setTimeout(r, 350));
 
     try {
-      const pdfBlob = await generateExactTwoPagePdfBlob($("a4Card"), isBw);
+      const pdfBlob = await generateNeatTwoPagePdfBlob(isBw);
 
       if (window.showDirectoryPicker) {
         try {
@@ -818,7 +794,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
           await writable.write(pdfBlob);
           await writable.close();
 
-          $("modalHeading").textContent = "Saved 2-Page PDF Inside Folder!";
+          $("modalHeading").textContent = "Saved Neat 2-Page PDF!";
           $("modalSubText").textContent = `Saved in: sureshkumar Avula resume/${names.safeOs}`;
           setTimeout(() => {
             $("folderModal").classList.remove("open");
@@ -828,7 +804,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
         } catch (dirErr) {}
       }
 
-      $("modalSubText").textContent = "Downloading 2-page PDF (Save inside 'sureshkumar Avula resume' folder)...";
+      $("modalSubText").textContent = "Downloading neat 2-page PDF (Save inside 'sureshkumar Avula resume' folder)...";
       const blobUrl = URL.createObjectURL(pdfBlob);
       const a = document.createElement("a");
       a.href = blobUrl;
