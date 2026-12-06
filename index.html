@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0f172a" />
 <title>Sureshkumar Avula | Resume Print</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
   :root {
     --accent: #1d4ed8;
@@ -310,21 +311,6 @@
     word-break: break-all;
   }
 
-  body.bw-mode .a4-card,
-  body.bw-mode .a4-card * {
-    filter: grayscale(100%) !important;
-  }
-
-  body.bw-mode .a4-card {
-    --accent: #000000 !important;
-    --soft: #ffffff !important;
-    --ink: #000000 !important;
-    --muted: #111111 !important;
-    --line: #000000 !important;
-    background: #ffffff !important;
-    color: #000000 !important;
-  }
-
   @media (max-width: 640px) {
     .a4-stage {
       display: block;
@@ -346,41 +332,6 @@
       text-align: left;
     }
   }
-
-  @page {
-    size: A4 portrait;
-    margin: 6.5mm 7.5mm;
-  }
-
-  @media print {
-    body {
-      background: #ffffff !important;
-    }
-    .print-bar,
-    .folder-modal {
-      display: none !important;
-    }
-    .a4-stage {
-      padding: 0 !important;
-      display: block !important;
-    }
-    .a4-card {
-      width: 100% !important;
-      border: 1.5px solid #0f172a !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-      padding: 6mm 7mm !important;
-    }
-    .photo-box,
-    .photo-box img {
-      display: block !important;
-      visibility: visible !important;
-    }
-    * {
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
-  }
 </style>
 </head>
 <body>
@@ -396,7 +347,7 @@
     <div class="folder-anim">📁</div>
     <h3 style="margin:6px 0;color:#38bdf8;" id="modalHeading">Creating Folder &amp; Naming PDF...</h3>
     <div style="font-size:12px;color:#cbd5e1;">Folder: <strong>sureshkumar Avula resume</strong></div>
-    <div class="name-chip" id="modalFileName">Sureshkumar_Avula_06122026:05:13:00.pdf</div>
+    <div class="name-chip" id="modalFileName">Sureshkumar_Avula_06122026:05:33:00.pdf</div>
     <div style="font-size:11.5px;color:#94a3b8;" id="modalSubText">Preparing bordered A4 PDF...</div>
   </div>
 </div>
@@ -642,170 +593,4 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
     const safeData = data && typeof data === "object" ? data : {};
     const t = THEMES[safeData.themeIdx] || THEMES[0];
 
-    document.documentElement.style.setProperty("--accent", safeData.accent || t.accent);
-    document.documentElement.style.setProperty("--soft", t.soft);
-    document.documentElement.style.setProperty("--paper", t.paper);
-    document.documentElement.style.setProperty("--ink", safeData.ink || "#0f172a");
-    document.documentElement.style.setProperty("--font", safeData.font || t.font);
-    document.documentElement.style.setProperty("--page-pad", safeData.marginPad || "9mm 11mm");
-    document.documentElement.style.setProperty("--page-scale", String(safeData.pageScale || 1));
-    document.documentElement.style.setProperty("--text-3d", TEXT_3D_STYLES[safeData.text3dIdx] || "none");
-
-    if (isValidPhotoString(safeData.photo)) {
-      applyPhoto(safeData.photo);
-    } else {
-      applyPhoto(currentPhotoSrc);
-    }
-
-    if (safeData.staticFields) {
-      Object.entries(safeData.staticFields).forEach(([k, val]) => {
-        const el = $("f_" + k);
-        if (el && val) el.innerHTML = val;
-      });
-    }
-
-    const sectionsToRender =
-      Array.isArray(safeData.sections) && safeData.sections.length > 0
-        ? safeData.sections
-        : FALLBACK_SECTIONS;
-
-    const stack = $("sectionsStack");
-    stack.innerHTML = "";
-    sectionsToRender.forEach(sec => {
-      const card = document.createElement("section");
-      card.className = "sec-block";
-
-      const top = document.createElement("div");
-      top.className = "sec-top";
-      top.innerHTML = `<span class="sec-symbol">${sec.symbol || "📌"}</span><h2 class="sec-heading">${sec.title}</h2>`;
-
-      const body = document.createElement("div");
-      body.className = "sec-body";
-      body.style.fontSize = (sec.scale || 1) + "em";
-      body.style.padding = (sec.padPx || 6) + "px";
-      body.style.transform = `rotate(${Number(sec.rotateDeg) || 0}deg)`;
-      body.innerHTML = renderLinesHtml(sec.body);
-
-      card.append(top, body);
-      stack.appendChild(card);
-    });
-
-    $("syncStatus").textContent = safeData.savedAt
-      ? `Photo Mandatory · Synced: ${safeData.savedAt}`
-      : "Photo Mandatory · Live Sync";
-  }
-
-  async function loadLatestData() {
-    let data = null;
-
-    // 1. Same-browser localStorage photo & state
-    try {
-      const savedPhoto = localStorage.getItem(PHOTO_STORAGE_KEY);
-      if (isValidPhotoString(savedPhoto)) currentPhotoSrc = savedPhoto;
-      const raw = localStorage.getItem(DB_STORAGE_KEY);
-      if (raw) data = JSON.parse(raw);
-    } catch (e) {}
-
-    // 2. Firebase Realtime DB నుండి లేటెస్ట్ డేటా & ఫోటో లోడ్
-    if (FIREBASE_DB_URL) {
-      try {
-        const res = await fetch(FIREBASE_DB_URL + ".json?t=" + Date.now());
-        if (res.ok) {
-          const cloud = await res.json();
-          if (cloud && typeof cloud === "object") {
-            if (isValidPhotoString(cloud.photo)) {
-              currentPhotoSrc = cloud.photo.trim();
-            }
-            data = { ...(data || {}), ...cloud };
-          }
-        }
-      } catch (e) {}
-    }
-
-    applyLiveResume(data);
-  }
-
-  function buildFileNames() {
-    const now = new Date();
-    const pad = n => String(n).padStart(2, "0");
-    const dd = pad(now.getDate());
-    const mm = pad(now.getMonth() + 1);
-    const yyyy = now.getFullYear();
-    const hh = pad(now.getHours());
-    const min = pad(now.getMinutes());
-    const ss = pad(now.getSeconds());
-    return {
-      display: `Sureshkumar_Avula_${dd}${mm}${yyyy}:${hh}:${min}:${ss}.pdf`,
-      safeOs: `Sureshkumar_Avula_${dd}${mm}${yyyy}_${hh}_${min}_${ss}.pdf`
-    };
-  }
-
-  async function exportAndSaveInFolder(mode) {
-    await ensurePhotoLoaded();
-
-    const isBw = mode === "bw";
-    document.body.classList.toggle("bw-mode", isBw);
-
-    const names = buildFileNames();
-    $("modalFileName").textContent = names.display;
-    $("modalHeading").textContent = isBw ? "Creating Folder & B/W PDF..." : "Creating Folder & Colour PDF...";
-    $("modalSubText").textContent = "Creating folder 'sureshkumar Avula resume'...";
-    $("folderModal").classList.add("open");
-
-    await new Promise(r => setTimeout(r, 450));
-
-    const element = $("a4Card");
-    const opt = {
-      margin: [6, 6, 6, 6],
-      filename: names.safeOs,
-      image: { type: "jpeg", quality: 0.98 },
-      html2canvas: { scale: 2, useCORS: true, allowTaint: true, logging: false },
-      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-      pagebreak: { mode: ["avoid-all", "css", "legacy"] }
-    };
-
-    try {
-      if (window.showDirectoryPicker) {
-        const rootDir = await window.showDirectoryPicker({ mode: "readwrite" });
-        const targetFolder = await rootDir.getDirectoryHandle("sureshkumar Avula resume", { create: true });
-        $("modalSubText").textContent = "Folder 'sureshkumar Avula resume' created! Saving PDF inside...";
-
-        const pdfBlob = await html2pdf().set(opt).from(element).outputPdf("blob");
-        const fileHandle = await targetFolder.getFileHandle(names.safeOs, { create: true });
-        const writable = await fileHandle.createWritable();
-        await writable.write(pdfBlob);
-        await writable.close();
-
-        $("modalHeading").textContent = "Saved Inside Folder!";
-        $("modalSubText").textContent = `Saved in: sureshkumar Avula resume/${names.safeOs}`;
-        setTimeout(() => {
-          $("folderModal").classList.remove("open");
-          document.body.classList.remove("bw-mode");
-        }, 1600);
-        return;
-      }
-    } catch (err) {}
-
-    $("modalSubText").textContent = "Downloading PDF (Save inside 'sureshkumar Avula resume' folder)...";
-    await html2pdf().set(opt).from(element).save();
-
-    setTimeout(() => {
-      $("folderModal").classList.remove("open");
-      document.body.classList.remove("bw-mode");
-    }, 1000);
-  }
-
-  $("btnColorPdf").addEventListener("click", () => exportAndSaveInFolder("colour"));
-  $("btnBwPdf").addEventListener("click", () => exportAndSaveInFolder("bw"));
-
-  window.addEventListener("storage", e => {
-    if (e.key === DB_STORAGE_KEY || e.key === PHOTO_STORAGE_KEY) loadLatestData();
-  });
-
-  applyPhoto(MANDATORY_DEFAULT_PHOTO);
-  applyLiveResume(null);
-  loadLatestData();
-  setInterval(loadLatestData, 4000);
-</script>
-</body>
-</html>
+    document.documentElement.style.setProperty("--accent", safeData
