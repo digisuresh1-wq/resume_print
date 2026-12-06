@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sureshkumar Avula — ATS Resume Studio</title>
+  <title>Sureshkumar Avula — Resume Studio</title>
   <style>
     :root {
       --bg-dark: #070b14;
@@ -11,9 +11,10 @@
       --accent: #38bdf8;
       --accent-2: #818cf8;
       --paper-bg: #ffffff;
-      --text-dark: #0f172a;
-      --text-muted: #475569;
-      --border-soft: #cbd5e1;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --navy: #1e3a8a;
     }
 
     * {
@@ -24,35 +25,36 @@
 
     body {
       font-family: "Segoe UI", Roboto, Arial, sans-serif;
-      background: radial-gradient(circle at top, #131c31 0%, var(--bg-dark) 70%);
+      background: radial-gradient(circle at top, #131c31 0%, var(--bg-dark) 72%);
       color: #f8fafc;
       min-height: 100vh;
-      padding: 20px;
+      padding: 16px;
+      overflow-x: hidden;
     }
 
     .studio-wrapper {
-      max-width: 1280px;
+      max-width: 1260px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 390px 1fr;
+      grid-template-columns: 380px minmax(0, 1fr);
       gap: 24px;
       align-items: start;
     }
 
     .controls-panel {
-      background: linear-gradient(160deg, rgba(17, 24, 39, 0.96), rgba(9, 13, 24, 0.96));
+      background: linear-gradient(165deg, rgba(17, 24, 39, 0.96), rgba(9, 13, 24, 0.98));
       border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
       position: sticky;
-      top: 20px;
+      top: 16px;
+      min-width: 0;
     }
 
     .studio-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
-      letter-spacing: 0.4px;
       background: linear-gradient(90deg, #38bdf8, #a5b4fc);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -60,70 +62,71 @@
     }
 
     .studio-sub {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #94a3b8;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .field-group {
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .field-group label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: #cbd5e1;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .field-group input,
-    .field-group textarea,
-    .field-group select {
+    .field-group textarea {
       width: 100%;
-      padding: 9px 11px;
-      border-radius: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
       border: 1px solid #334155;
       background: #0b1120;
       color: #f8fafc;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-family: inherit;
+      line-height: 1.4;
     }
 
     .field-group textarea {
-      min-height: 68px;
+      min-height: 76px;
       resize: vertical;
     }
 
     .btn-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 9px;
       margin-top: 14px;
     }
 
-    .btn-full {
-      grid-column: 1 / -1;
-    }
-
     button {
-      padding: 10px 14px;
+      padding: 9px 12px;
       border: none;
-      border-radius: 10px;
+      border-radius: 9px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.14s ease, opacity 0.14s ease;
     }
 
     button:hover {
       transform: translateY(-1px);
-      opacity: 0.95;
+      opacity: 0.96;
     }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #070b14;
+    }
+
+    .btn-bw {
+      background: #f8fafc;
+      color: #0f172a;
     }
 
     .btn-secondary {
@@ -132,19 +135,15 @@
       border: 1px solid #475569;
     }
 
-    .btn-bw {
-      background: #f8fafc;
-      color: #0f172a;
-    }
-
-    /* Resume Sheet */
     .resume-sheet {
       background: var(--paper-bg);
-      color: var(--text-dark);
+      color: var(--ink);
       border-radius: 12px;
-      padding: 34px;
+      padding: 32px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      border: 3px solid #1e3a8a;
+      border: 3px solid var(--navy);
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .resume-header {
@@ -152,98 +151,101 @@
       justify-content: space-between;
       align-items: center;
       gap: 20px;
-      padding-bottom: 18px;
-      border-bottom: 2px solid #1e3a8a;
-      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--navy);
+      margin-bottom: 18px;
+    }
+
+    .header-info {
+      min-width: 0;
+      flex: 1;
     }
 
     .resume-name {
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       font-weight: 800;
-      color: #0f172a;
+      color: var(--ink);
       line-height: 1.15;
     }
 
     .resume-role {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 600;
       color: #1d4ed8;
-      margin-top: 4px;
+      margin-top: 5px;
     }
 
     .resume-contact {
-      font-size: 0.85rem;
-      color: var(--text-muted);
+      font-size: 0.84rem;
+      color: var(--muted);
       margin-top: 6px;
     }
 
     .photo-box {
-      width: 118px;
-      height: 142px;
+      width: 116px;
+      height: 140px;
       flex-shrink: 0;
       border-radius: 10px;
       overflow: hidden;
-      border: 2px solid #1e3a8a;
+      border: 2px solid var(--navy);
       background: #e2e8f0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .photo-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
     }
 
     .section {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .section-title {
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      color: #1e3a8a;
-      border-bottom: 1px solid var(--border-soft);
+      color: var(--navy);
+      border-bottom: 1px solid var(--line);
       padding-bottom: 4px;
       margin-bottom: 8px;
     }
 
     .section-body {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       line-height: 1.55;
       color: #1e293b;
       white-space: pre-line;
     }
 
     .footer-meta {
-      margin-top: 26px;
-      padding-top: 14px;
+      margin-top: 24px;
+      padding-top: 12px;
       border-top: 1px dashed #94a3b8;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      font-size: 0.85rem;
+      gap: 16px;
+      font-size: 0.84rem;
       color: #334155;
     }
 
     .sig-line {
       font-family: "Brush Script MT", cursive;
       font-size: 1.35rem;
-      color: #0f172a;
+      color: var(--ink);
     }
 
     .copyright-note {
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: #64748b;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
-    /* Black & White Print Mode */
     body.bw-mode .resume-sheet {
       filter: grayscale(100%) contrast(1.08);
       border-color: #000000;
@@ -274,16 +276,27 @@
       .resume-sheet {
         box-shadow: none !important;
         border-radius: 0 !important;
-        padding: 20px !important;
+        padding: 18px !important;
       }
     }
 
     @media (max-width: 920px) {
       .studio-wrapper {
         grid-template-columns: 1fr;
+        gap: 18px;
       }
       .controls-panel {
         position: static;
+      }
+      .resume-sheet {
+        padding: 20px;
+      }
+      .resume-name {
+        font-size: 1.45rem;
+      }
+      .photo-box {
+        width: 96px;
+        height: 118px;
       }
     }
   </style>
@@ -292,7 +305,7 @@
   <div class="studio-wrapper">
     <aside class="controls-panel">
       <div class="studio-title">Sureshkumar Avula</div>
-      <div class="studio-sub">ATS Resume Studio • Default Repo Photo Enabled</div>
+      <div class="studio-sub">ATS Resume Studio • Default Photo Active</div>
 
       <div class="field-group">
         <label for="photoInput">Upload Custom Photo (Optional)</label>
@@ -310,20 +323,20 @@
       </div>
 
       <div class="field-group">
-        <label for="contactInput">Contact & Location</label>
+        <label for="contactInput">Contact &amp; Location</label>
         <input type="text" id="contactInput" value="Piduguralla, Palnadu, Andhra Pradesh | digisuresh1@gmail.com" />
       </div>
 
       <div class="field-group">
         <label for="summaryInput">Professional Summary</label>
-        <textarea id="summaryInput">Educator, IT Coordinator, and full-stack automation builder experienced in CBSE AI (Subject Code 417), Mathematics, Python/Excel automation, and interactive web applications.</textarea>
+        <textarea id="summaryInput">Educator, IT Coordinator, and automation developer experienced in CBSE AI (Subject Code 417), Mathematics, Python/Excel automation, and interactive web applications.</textarea>
       </div>
 
       <div class="field-group">
-        <label for="experienceInput">Experience & Initiatives</label>
-        <textarea id="experienceInput">• AI & Mathematics Faculty & IT Coordinator — ABC English Medium High School, Piduguralla
+        <label for="experienceInput">Experience &amp; Initiatives</label>
+        <textarea id="experienceInput">• AI &amp; Mathematics Faculty &amp; IT Coordinator — ABC English Medium High School, Piduguralla
 • Co-Founder — Bright Builders (Online Competitive Exam Training, Palnadu)
-• Founder — Auracogency Media (Digital Marketing, Branding & Web Design)</textarea>
+• Founder — Auracogency Media (Digital Marketing, Branding &amp; Web Design)</textarea>
       </div>
 
       <div class="field-group">
@@ -351,7 +364,7 @@
 
     <main class="resume-sheet" id="resumeSheet">
       <header class="resume-header">
-        <div>
+        <div class="header-info">
           <h1 class="resume-name" id="outName">Sureshkumar Avula</h1>
           <div class="resume-role" id="outRole">AI &amp; Mathematics Educator | Web &amp; Automation Developer</div>
           <div class="resume-contact" id="outContact">Piduguralla, Palnadu, Andhra Pradesh | digisuresh1@gmail.com</div>
@@ -399,7 +412,7 @@
 
   <script>
     const DEFAULT_PHOTO = "./file_000000001dcc8211a3b43cf0c66358a3.PNG";
-    const STORAGE_KEY = "resume_print_studio_v1";
+    const STORAGE_KEY = "resume_print_studio_clean_v1";
 
     const els = {
       photoInput: document.getElementById("photoInput"),
@@ -425,13 +438,7 @@
 
     function formatStampForFilename(date = new Date()) {
       const pad = (n) => String(n).padStart(2, "0");
-      const dd = pad(date.getDate());
-      const mm = pad(date.getMonth() + 1);
-      const yyyy = date.getFullYear();
-      const HH = pad(date.getHours());
-      const MM = pad(date.getMinutes());
-      const SS = pad(date.getSeconds());
-      return `${dd}${mm}${yyyy}:${HH}:${MM}:${SS}`;
+      return `${pad(date.getDate())}${pad(date.getMonth() + 1)}${date.getFullYear()}:${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
     }
 
     function formatReadableDate(date = new Date()) {
@@ -513,7 +520,6 @@
         if (data.skills !== undefined) els.skillsInput.value = data.skills;
         if (data.place !== undefined) els.placeInput.value = data.place;
         if (data.sig !== undefined) els.sigInput.value = data.sig;
-
         applyPhoto(data.photo && data.photo.trim() !== "" ? data.photo : DEFAULT_PHOTO);
       } catch (_) {
         applyPhoto(DEFAULT_PHOTO);
