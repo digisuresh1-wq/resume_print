@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0f172a" />
-<title>Sureshkumar Avula | Resume Print</title>
+<title>Sureshkumar Avula | Resume Print (2 A4)</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
@@ -17,7 +17,7 @@
     --line: #94a3b8;
     --font: "Segoe UI", Arial, sans-serif;
     --radius: 10px;
-    --page-pad: 9mm 11mm;
+    --page-pad: 7mm 9mm;
     --page-scale: 1;
     --text-3d: none;
   }
@@ -95,8 +95,8 @@
     border-radius: var(--radius);
     border: 2px solid var(--accent);
     padding: var(--page-pad);
-    font-size: calc(9.8pt * var(--page-scale));
-    line-height: 1.38;
+    font-size: calc(9.2pt * var(--page-scale));
+    line-height: 1.32;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
   }
 
@@ -104,9 +104,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 14px;
-    padding: 8px 10px;
-    margin-bottom: 8px;
+    gap: 12px;
+    padding: 6px 9px;
+    margin-bottom: 6px;
     border: 1.5px solid var(--accent);
     border-radius: 8px;
     background: var(--soft);
@@ -118,33 +118,33 @@
   }
 
   .res-name {
-    margin: 0 0 3px;
-    font-size: calc(22pt * var(--page-scale));
+    margin: 0 0 2px;
+    font-size: calc(20pt * var(--page-scale));
     font-weight: 800;
     color: var(--accent);
     text-shadow: var(--text-3d);
-    line-height: 1.1;
+    line-height: 1.08;
   }
 
   .res-role {
-    font-size: calc(10.4pt * var(--page-scale));
+    font-size: calc(9.8pt * var(--page-scale));
     font-weight: 700;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
     color: var(--ink);
     text-shadow: var(--text-3d);
   }
 
   .res-contact {
-    font-size: calc(9pt * var(--page-scale));
+    font-size: calc(8.6pt * var(--page-scale));
     color: var(--muted);
-    line-height: 1.38;
+    line-height: 1.32;
     white-space: pre-line;
   }
 
   .photo-box {
-    width: 104px;
-    height: 120px;
-    flex: 0 0 104px;
+    width: 96px;
+    height: 112px;
+    flex: 0 0 96px;
     border-radius: 8px;
     border: 2.5px solid var(--accent);
     background: #ffffff;
@@ -163,9 +163,9 @@
   }
 
   .sec-block {
-    margin-top: 8px;
-    padding: 7px 9px;
-    border-radius: 7px;
+    margin-top: 6px;
+    padding: 5px 8px;
+    border-radius: 6px;
     border: 1.5px solid var(--line);
     background: #ffffff;
     break-inside: avoid;
@@ -177,33 +177,33 @@
     align-items: center;
     gap: 6px;
     border-bottom: 1.5px solid var(--accent);
-    padding-bottom: 3px;
-    margin-bottom: 5px;
+    padding-bottom: 2px;
+    margin-bottom: 4px;
   }
 
   .sec-symbol {
-    font-size: 12.5px;
+    font-size: 12px;
   }
 
   .sec-heading {
     margin: 0;
-    font-size: calc(10.8pt * var(--page-scale));
+    font-size: calc(10.2pt * var(--page-scale));
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
     color: var(--accent);
     text-shadow: var(--text-3d);
   }
 
   .sec-body {
-    padding: 2px 4px;
+    padding: 1px 3px;
   }
 
   .line-row {
     display: block;
-    margin-bottom: 2.5px;
-    font-size: calc(9.5pt * var(--page-scale));
-    line-height: 1.36;
+    margin-bottom: 2px;
+    font-size: calc(9pt * var(--page-scale));
+    line-height: 1.3;
   }
 
   .line-row:last-child {
@@ -211,14 +211,14 @@
   }
 
   .signature-zone {
-    margin-top: 9px;
-    padding: 7px 10px;
+    margin-top: 7px;
+    padding: 6px 9px;
     border: 1.5px solid var(--line);
     border-radius: 7px;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 12px;
+    gap: 10px;
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -229,7 +229,7 @@
 
   .sig-script {
     font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive;
-    font-size: 19pt;
+    font-size: 18pt;
     color: var(--accent);
     text-shadow: var(--text-3d);
     line-height: 1.05;
@@ -238,20 +238,20 @@
   .sig-line {
     border-top: 1.5px solid var(--ink);
     padding-top: 2px;
-    font-size: 9pt;
+    font-size: 8.8pt;
     font-weight: 700;
     color: var(--ink);
-    min-width: 165px;
+    min-width: 160px;
   }
 
   .sheet-footer {
-    margin-top: 7px;
-    padding-top: 5px;
+    margin-top: 6px;
+    padding-top: 4px;
     border-top: 1.5px solid var(--line);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 8.8pt;
+    font-size: 8.5pt;
     color: var(--muted);
     break-inside: avoid;
     page-break-inside: avoid;
@@ -353,18 +353,18 @@
 <body>
 
 <div class="print-bar">
-  <button type="button" class="btn-print btn-color" id="btnColorPdf">Colour PDF</button>
-  <button type="button" class="btn-print btn-bw" id="btnBwPdf">B/W PDF</button>
-  <span class="status-pill" id="syncStatus">Photo Mandatory · Live Sync</span>
+  <button type="button" class="btn-print btn-color" id="btnColorPdf">Colour PDF (2 A4)</button>
+  <button type="button" class="btn-print btn-bw" id="btnBwPdf">B/W PDF (2 A4)</button>
+  <span class="status-pill" id="syncStatus">Exact 2 A4 · Photo Mandatory</span>
 </div>
 
 <div class="folder-modal" id="folderModal">
   <div class="folder-card">
     <div class="folder-anim">📁</div>
-    <h3 style="margin:6px 0;color:#38bdf8;" id="modalHeading">Creating Folder &amp; Naming PDF...</h3>
+    <h3 style="margin:6px 0;color:#38bdf8;" id="modalHeading">Creating Folder &amp; 2-Page A4 PDF...</h3>
     <div style="font-size:12px;color:#cbd5e1;">Folder: <strong>sureshkumar Avula resume</strong></div>
-    <div class="name-chip" id="modalFileName">Sureshkumar_Avula_06122026:05:54:00.pdf</div>
-    <div style="font-size:11.5px;color:#94a3b8;" id="modalSubText">Preparing bordered A4 PDF...</div>
+    <div class="name-chip" id="modalFileName">Sureshkumar_Avula_06122026:06:48:00.pdf</div>
+    <div style="font-size:11.5px;color:#94a3b8;" id="modalSubText">Fitting full matter cleanly into 2 A4 pages...</div>
   </div>
 </div>
 
@@ -396,7 +396,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
 
     <footer class="sheet-footer">
       <span class="brand-mark" id="f_copyright_mark">@ Sureshkumar Avula</span>
-      <span id="footerDate">A4 Verified Print</span>
+      <span id="footerDate">2-Page A4 Verified Print</span>
     </footer>
   </article>
 </main>
@@ -406,7 +406,6 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
   const PHOTO_STORAGE_KEY = "sureshkumar_permanent_photo_v1";
   const FIREBASE_DB_URL = "https://sureshkumar-reaume-sync-default-rtdb.firebaseio.com/resume_live";
 
-  // 100% బ్రౌజర్‌లలో ఎర్రర్ లేకుండా లోడ్ అయ్యే Safe Data URI Portrait
   const MANDATORY_DEFAULT_PHOTO =
     "data:image/svg+xml;charset=UTF-8," +
     encodeURIComponent(
@@ -429,7 +428,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
       title: "Professional Summary",
       scale: 1,
       rotateDeg: 0,
-      padPx: 6,
+      padPx: 5,
       body:
         "Educator, IT Coordinator, Software Developer/QA Tester, and Automation Builder with 6+ years of IT industry progression up to Team Lead.\n" +
         "Enterprise IT experience across SQL database maintenance for Trust Bank, Java & Selenium automation/testing for Google Pixel Watch and National Australia Bank (NAB), Visa Cards payment workflows, and enterprise work for Surya Deco Products.\n" +
@@ -441,7 +440,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
       title: "Professional Experience",
       scale: 1,
       rotateDeg: 0,
-      padPx: 6,
+      padPx: 5,
       body:
         "AI In-Charge, Faculty, Admin, Lab In-Charge & IT Coordinator | ABC CBSE English Medium High School, Piduguralla (2025 – 2027)\n" +
         "• Teach Artificial Intelligence (CBSE Code 417) and NCERT & IIT Foundation Mathematics for Classes 6–10.\n" +
@@ -463,7 +462,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
       title: "Technical Skills & Certifications",
       scale: 1,
       rotateDeg: 0,
-      padPx: 6,
+      padPx: 5,
       body:
         "• Programming & Automation: Java, Selenium WebDriver, Python (pandas, openpyxl, python-docx, PyMuPDF, Selenium), HTML5, CSS3, JavaScript, Flutter\n" +
         "• Databases & Scripting: SQL (Database Maintenance, Queries & Validation), Firebase Realtime DB/Firestore, Excel VBA Macros, Google Apps Script, GitHub Pages\n" +
@@ -476,7 +475,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
       title: "Projects, Flash Cards & Initiatives",
       scale: 1,
       rotateDeg: 0,
-      padPx: 6,
+      padPx: 5,
       body:
         "• Google Pixel Watch & National Australia Bank (NAB) — Virtusa: Developed and maintained Java + Selenium automated test suites and validated UI/API flows.\n" +
         "• Visa Cards & Surya Deco Products — Trigent Software: Validated Visa card transaction workflows and enterprise deliverables for Surya Deco Products.\n" +
@@ -492,7 +491,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
       title: "Education",
       scale: 1,
       rotateDeg: 0,
-      padPx: 6,
+      padPx: 5,
       body:
         "• B.Tech (JNTUK) — Eswar College of Engineering, Kesanupalli, Narsaraopeta (2012 – 2016) | 79.3%\n" +
         "• Intermediate — Vidhyardhi Junior College, Kondamodu (2010 – 2012) | 80.3%\n" +
@@ -505,7 +504,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
       title: "Social Media, Mobile Apps & Web Links",
       scale: 1,
       rotateDeg: 0,
-      padPx: 6,
+      padPx: 5,
       body:
         "• LinkedIn: https://www.linkedin.com/in/sureshkumar-avula\n" +
         "• X (Twitter): https://x.com/sureshkumar_avula\n" +
@@ -520,7 +519,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
       title: "Personal Details",
       scale: 1,
       rotateDeg: 0,
-      padPx: 6,
+      padPx: 5,
       body:
         "• Full Name: Avula Sureshkumar\n" +
         "• Date of Birth: 27-07-1994\n" +
@@ -611,7 +610,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
     document.documentElement.style.setProperty("--paper", t.paper);
     document.documentElement.style.setProperty("--ink", safeData.ink || "#0f172a");
     document.documentElement.style.setProperty("--font", safeData.font || t.font);
-    document.documentElement.style.setProperty("--page-pad", safeData.marginPad || "9mm 11mm");
+    document.documentElement.style.setProperty("--page-pad", safeData.marginPad || "7mm 9mm");
     document.documentElement.style.setProperty("--page-scale", String(safeData.pageScale || 1));
     document.documentElement.style.setProperty("--text-3d", TEXT_3D_STYLES[safeData.text3dIdx] || "none");
 
@@ -642,7 +641,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
       const body = document.createElement("div");
       body.className = "sec-body";
       body.style.fontSize = (sec.scale || 1) + "em";
-      body.style.padding = (sec.padPx || 6) + "px";
+      body.style.padding = (sec.padPx || 5) + "px";
       body.style.transform = `rotate(${Number(sec.rotateDeg) || 0}deg)`;
       body.innerHTML = renderLinesHtml(sec.body);
 
@@ -651,8 +650,8 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
     });
 
     $("syncStatus").textContent = safeData.savedAt
-      ? `Photo Mandatory · Synced: ${safeData.savedAt}`
-      : "Photo Mandatory · Live Sync";
+      ? `2 A4 · Synced: ${safeData.savedAt}`
+      : "Exact 2 A4 · Photo Mandatory";
   }
 
   async function loadLatestData() {
@@ -720,7 +719,8 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
     return out;
   }
 
-  async function generatePdfBlob(element, isBw) {
+  // మాటర్ ఏదీ పోకుండా కచ్చితంగా 2 A4 పేజీలలోనే (Page 1 & Page 2) PDF తయారు చేస్తుంది
+  async function generateExactTwoPagePdfBlob(element, isBw) {
     const rawCanvas = await html2canvas(element, {
       scale: 2,
       useCORS: true,
@@ -729,34 +729,63 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
       logging: false
     });
 
-    const finalCanvas = isBw ? convertCanvasToStrictGrayscale(rawCanvas) : rawCanvas;
+    const sourceCanvas = isBw ? convertCanvasToStrictGrayscale(rawCanvas) : rawCanvas;
     const JsPdfCtor = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : window.jsPDF;
     const pdf = new JsPdfCtor({ unit: "mm", format: "a4", orientation: "portrait" });
 
-    const pageWidth = pdf.internal.pageSize.getWidth();
-    const pageHeight = pdf.internal.pageSize.getHeight();
-    const margin = 6;
-    const printableWidth = pageWidth - margin * 2;
-    const imgDataUrl = finalCanvas.toDataURL("image/jpeg", 0.96);
-    const props = pdf.getImageProperties(imgDataUrl);
-    const printableHeight = (props.height * printableWidth) / props.width;
+    const pageW = pdf.internal.pageSize.getWidth();
+    const pageH = pdf.internal.pageSize.getHeight();
+    const margin = 5;
+    const innerW = pageW - margin * 2;
+    const innerH = pageH - margin * 2;
 
-    let heightLeft = printableHeight;
-    let position = margin;
+    // మొత్తం క్యాన్వాస్‌ను 2 సమాన A4 భాగాలుగా (Page 1 & Page 2) విడగొట్టి, ప్రతి పేజీలో మాటర్ కట్ అవ్వకుండా innerH లో ఫిట్ చేస్తాం
+    const halfH = Math.ceil(sourceCanvas.height / 2);
+    const slices = [
+      { sy: 0, sh: halfH },
+      { sy: halfH, sh: Math.max(1, sourceCanvas.height - halfH) }
+    ];
 
-    pdf.addImage(imgDataUrl, "JPEG", margin, position, printableWidth, printableHeight);
-    pdf.setDrawColor(0, 0, 0);
-    pdf.setLineWidth(0.5);
-    pdf.rect(margin, margin, pageWidth - margin * 2, pageHeight - margin * 2);
-    heightLeft -= (pageHeight - margin * 2);
+    slices.forEach((sl, idx) => {
+      if (idx > 0) pdf.addPage();
 
-    while (heightLeft > 0) {
-      position = heightLeft - printableHeight + margin;
-      pdf.addPage();
-      pdf.addImage(imgDataUrl, "JPEG", margin, position, printableWidth, printableHeight);
-      pdf.rect(margin, margin, pageWidth - margin * 2, pageHeight - margin * 2);
-      heightLeft -= (pageHeight - margin * 2);
-    }
+      const sliceCanvas = document.createElement("canvas");
+      sliceCanvas.width = sourceCanvas.width;
+      sliceCanvas.height = sl.sh;
+      const sctx = sliceCanvas.getContext("2d");
+      sctx.fillStyle = "#ffffff";
+      sctx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
+      sctx.drawImage(
+        sourceCanvas,
+        0,
+        sl.sy,
+        sourceCanvas.width,
+        sl.sh,
+        0,
+        0,
+        sourceCanvas.width,
+        sl.sh
+      );
+
+      const sliceUrl = sliceCanvas.toDataURL("image/jpeg", 0.96);
+      const ratio = sl.sh / sourceCanvas.width;
+      let drawW = innerW;
+      let drawH = drawW * ratio;
+
+      // ఒకవేళ స్లైస్ ఎత్తు A4 పేజీ లోపలి ఎత్తు కంటే ఎక్కువైతే పేజీలోనే మాటర్ పూర్తిగా ఫిట్ చేస్తుంది
+      if (drawH > innerH) {
+        drawH = innerH;
+        drawW = drawH / ratio;
+      }
+
+      const xOffset = margin + (innerW - drawW) / 2;
+      const yOffset = margin;
+
+      pdf.addImage(sliceUrl, "JPEG", xOffset, yOffset, drawW, drawH);
+      pdf.setDrawColor(0, 0, 0);
+      pdf.setLineWidth(0.5);
+      pdf.rect(margin, margin, innerW, innerH);
+    });
 
     return pdf.output("blob");
   }
@@ -769,27 +798,27 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
 
     const names = buildFileNames();
     $("modalFileName").textContent = names.display;
-    $("modalHeading").textContent = isBw ? "Creating Folder & Pure B/W PDF..." : "Creating Folder & Colour PDF...";
+    $("modalHeading").textContent = isBw ? "Creating Folder & 2-Page B/W PDF..." : "Creating Folder & 2-Page Colour PDF...";
     $("modalSubText").textContent = "Creating folder 'sureshkumar Avula resume'...";
     $("folderModal").classList.add("open");
 
     await new Promise(r => setTimeout(r, 350));
 
     try {
-      const pdfBlob = await generatePdfBlob($("a4Card"), isBw);
+      const pdfBlob = await generateExactTwoPagePdfBlob($("a4Card"), isBw);
 
       if (window.showDirectoryPicker) {
         try {
           const rootDir = await window.showDirectoryPicker({ mode: "readwrite" });
           const targetFolder = await rootDir.getDirectoryHandle("sureshkumar Avula resume", { create: true });
-          $("modalSubText").textContent = "Folder 'sureshkumar Avula resume' ready! Saving PDF...";
+          $("modalSubText").textContent = "Folder 'sureshkumar Avula resume' ready! Saving 2-page PDF...";
 
           const fileHandle = await targetFolder.getFileHandle(names.safeOs, { create: true });
           const writable = await fileHandle.createWritable();
           await writable.write(pdfBlob);
           await writable.close();
 
-          $("modalHeading").textContent = "Saved Inside Folder!";
+          $("modalHeading").textContent = "Saved 2-Page PDF Inside Folder!";
           $("modalSubText").textContent = `Saved in: sureshkumar Avula resume/${names.safeOs}`;
           setTimeout(() => {
             $("folderModal").classList.remove("open");
@@ -799,7 +828,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
         } catch (dirErr) {}
       }
 
-      $("modalSubText").textContent = "Downloading PDF (Save inside 'sureshkumar Avula resume' folder)...";
+      $("modalSubText").textContent = "Downloading 2-page PDF (Save inside 'sureshkumar Avula resume' folder)...";
       const blobUrl = URL.createObjectURL(pdfBlob);
       const a = document.createElement("a");
       a.href = blobUrl;
